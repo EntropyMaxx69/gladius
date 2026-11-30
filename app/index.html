@@ -195,6 +195,13 @@ table.prs tr.pr1 td{color:#ffc53d}
 .rider{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
 .rider .t{font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-bottom:2px}.rider-av{width:44px;height:44px;font-size:20px}.rider-n b{font-size:18px}.rider-tr{margin-left:auto;min-width:0}.rider-tr .trophies{margin-top:2px}
 .banner.bonus{background:rgba(62,207,142,.08);border-color:rgba(62,207,142,.4)}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:8px;padding:0;border:1px solid var(--muted);border-radius:50%;background:transparent;color:var(--muted);font:italic 700 11px/1 Georgia,serif;cursor:pointer;vertical-align:1px}
+.info-i:hover,.info-i.on{border-color:var(--text);color:var(--text)}
+.metric .l .info-i{margin-left:6px;width:16px;height:16px;font-size:10px;vertical-align:1px}
+.ridehead .info-i{align-self:center;margin-left:2px}
+#dlg-winfo .steps{max-height:38vh;overflow:auto}.wi-now{background:rgba(255,122,47,.1);border:1px solid rgba(255,122,47,.45);border-radius:12px;padding:10px 14px;margin:12px 0}
+.ci-tab{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:14px}.ci-tab td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}.ci-tab td:first-child{white-space:nowrap;font-weight:700}.ci-tab td:nth-child(2){white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent2);font-weight:700}
+.info-more{margin-top:6px;font-size:13px;line-height:1.45}
 .ck-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px}
 .ck-key{flex:1;font-size:14.5px}.ck-key small{display:block;font-size:11.5px;color:var(--muted)}
 .ck-row select{min-width:230px}@keyframes ckhit{from{background:rgba(255,122,47,.35);border-color:var(--accent)}to{}}.ck-row.hit{animation:ckhit 1s ease-out}
@@ -210,6 +217,10 @@ table.prs tr.pr1 td{color:#ffc53d}
 .info-grid{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:14px;margin:4px 0 10px}.info-grid dt{color:var(--muted)}.info-grid dd{margin:0}
 .info-logo{display:flex;align-items:center;gap:16px;margin-bottom:12px}.info-logo .wm{font-family:Cinzel,Georgia,serif;font-size:26px;font-weight:800;letter-spacing:.14em}
 .info-list{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--muted)}.info-list b{color:var(--text);font-weight:600}
+.io-box{margin-top:12px}.io-head{display:flex;gap:10px;align-items:baseline;margin-bottom:8px}.io-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.io-tools select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px}.io-chk{font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.io-view{height:280px;overflow:auto;background:#0a0d11;border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 6px;font:12px/1.45 Consolas,"Cascadia Mono",monospace;color:#c9d3df;white-space:pre}
+.io-view .e{color:#ff8a8a}.io-view .ev{color:#7cc4ff}
 .st-dev summary{cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted);list-style:none}.st-dev summary::-webkit-details-marker{display:none}.st-dev summary::before{content:'▸ '}.st-dev[open] summary::before{content:'▾ '}
 .t-r{display:flex;align-items:center;gap:10px}.xbtn{background:none;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:15px;line-height:1;padding:3px 7px;cursor:pointer}.xbtn:hover{color:var(--text);border-color:var(--muted)}
 dialog.dlg-full{width:calc(100vw - 40px);height:calc(100vh - 40px);max-width:none;max-height:none;box-sizing:border-box;display:none;flex-direction:column;padding:18px 22px}dialog.dlg-full[open]{display:flex}
@@ -250,6 +261,7 @@ dialog.dlg-full{width:calc(100vw - 40px);height:calc(100vh - 40px);max-width:non
 .metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .metric .l{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
 .metric .v{font-size:clamp(40px,7vw,84px);font-weight:800;line-height:1.05}
+.v[data-u]:not([data-u=''])::after{content:attr(data-u);font-size:.38em;font-weight:700;color:var(--muted);margin-left:.18em;letter-spacing:0}
 .metric .u{font-size:14px;color:var(--muted);font-weight:600;margin-left:4px}
 .metric.target .v{color:var(--accent)}
 .metric.good .v{color:var(--ok)}.metric.low .v{color:var(--bad)}.metric.high .v{color:var(--warn)}
@@ -405,7 +417,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         <section class="dt-box st-sec" id="st-ride"><h2>FAHREN</h2>
           <div class="st-f" style="margin-bottom:12px"><span>Intensität aller Workouts</span><span class="st-int"><input type="range" id="s-gint" min="70" max="130" step="1"><output id="s-gint-o"></output><button type="button" class="btn small" id="s-gint-r">100 %</button></span>
             <small class="muted" id="s-gint-h" style="line-height:1.45"></small></div>
-          <label class="st-check"><input type="checkbox" id="s-vshift"><span><b>Selbst virtuell schalten</b><br><small>Aus = der Trainer hält die Soll-Watt (ERG). Tests laufen immer in ERG.</small></span></label>
+          <label class="st-check"><input type="checkbox" id="s-vshift"><span><b>Selbst virtuell schalten</b><br><small>Aus = der Trainer hält die Soll-Watt (ERG). Freie Abschnitte (Sprints, 5- und 30-min-Test) laufen immer im Gang-Modus, der Ramp-Test immer in ERG.</small></span></label>
+          <label class="st-f" style="margin-bottom:12px;max-width:340px"><span>Zielkadenz im ERG-Modus (rpm)</span><input type="number" id="s-ergcad" min="60" max="120" step="1">
+            <small class="muted" style="line-height:1.45">Gilt, wenn das Workout keine eigene Kadenz vorgibt. Im Gang-Modus wird keine Zielkadenz angezeigt.</small></label>
+          <label class="st-f" style="margin-bottom:12px;max-width:340px"><span>Weicher Einstieg im ERG <button class="info-i" type="button" id="s-softinfo" title="Was ist der weiche Einstieg?" aria-label="Erklärung zum weichen Einstieg">i</button></span>
+            <select id="s-ergsoft"><option value="0">Aus</option><option value="3">3 s</option><option value="5">5 s</option><option value="8">8 s</option></select></label>
           <label class="st-check"><input type="checkbox" id="s-autopause"><span><b>Auto-Pause</b><br><small>Die Zeit stoppt, wenn du nicht trittst.</small></span></label>
           <label class="st-check"><input type="checkbox" id="s-beeps"><span><b>Countdown-Töne</b><br><small>Piepen in den letzten 3 Sekunden eines Intervalls.</small></span></label>
         </section>
@@ -466,6 +482,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
           <h3 style="font-size:14px;margin:16px 0 4px">Wissenschaftliche Grundlagen</h3>
           <ul class="info-list"><li>Leistungszonen, NP, IF, TSS, CTL/ATL/TSB, Power-Profil – Allen & Coggan, <i>Training and Racing with a Power Meter</i></li>
             <li>Pulszonen nach Laktatschwelle – Friel; VO2max-Schätzung – ACSM-Formel</li>
+            <li>Aerobe Entkopplung (Pa:Hr) – Friel; kardiovaskulärer Drift – Coyle & González-Alonso 2001</li>
             <li>Intervalle: 4×4 min (Helgerud 2007), 4×8 min (Seiler 2013), 30/15 (Rønnestad 2015/2020), Sprint- und All-out-Intervalle (Gibala, Burgomaster)</li>
             <li>Trainingspläne: polarisiertes Training (Seiler 2010; Stöggl & Sperlich 2014), Periodisierung (Matwejew, Issurin 2010), Tapering (Mujika & Padilla 2003)</li>
             <li>Strecken-Schwierigkeit: FIETS-Index</li></ul>
@@ -484,6 +501,20 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
           <p class="st-hint" style="margin-top:0">Gladius ersetzt keine ärztliche oder trainingswissenschaftliche Beratung. Trainiere nicht bei Fieber, Brustschmerzen oder Schwindel, und lass dich bei gesundheitlichen Fragen untersuchen. Alle Schätzwerte (FTP, VO2max, Leistungsklasse) sind Näherungen.</p>
         </section>
         <details class="dt-box st-sec st-dev" id="st-dev"><summary>ENTWICKLEROPTIONEN</summary>
+          <div class="io-box">
+            <div class="io-head"><b>I/O-Log</b><span class="muted" id="io-count"></span></div>
+            <div class="io-tools">
+              <select id="io-filter"><option value="">Alle Geräte</option><option>Trainer</option><option>Puls</option><option>Click</option><option>App</option></select>
+              <label class="io-chk"><input type="checkbox" id="io-raw"> Rohdaten (hex)</label>
+              <label class="io-chk"><input type="checkbox" id="io-errs"> nur Ereignisse &amp; Fehler</label>
+              <span style="flex:1"></span>
+              <button class="btn small" type="button" id="io-pause">Anhalten</button>
+              <button class="btn small" type="button" id="io-save">Als .txt speichern</button>
+              <button class="btn small" type="button" id="io-clear">Leeren</button>
+            </div>
+            <pre class="io-view" id="io-view"></pre>
+            <small class="muted">← vom Gerät · → an das Gerät · • Ereignis · ! Fehler. Gespeichert werden die letzten 20 000 Einträge (nur im Arbeitsspeicher, nicht nach Neustart).</small>
+          </div>
           <label class="st-check" style="margin-top:10px"><input type="checkbox" id="dev-demo"><span><b>Demo-Modus</b><br><small>Simuliert Trainer und Pulsgurt, damit du Gladius ohne Hardware ausprobieren kannst. Leistung und Puls sind dann erfunden – nicht für echte Trainings verwenden.</small></span></label>
         </details>
       </div>
@@ -497,15 +528,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <section class="view" id="view-ride">
     <div class="ridehead">
       <div class="seg" id="r-seg">–</div>
-      <div class="muted" id="r-name"></div>
+      <div class="muted" id="r-name"></div><button class="info-i" type="button" id="r-info" title="Trainingsbeschreibung" aria-label="Trainingsbeschreibung anzeigen">i</button>
       <div class="muted" id="r-state" style="margin-left:auto"></div>
     </div>
     <div class="msg" id="r-msg"></div>
     <div class="metrics">
-      <div class="metric target"><div class="l">SOLL</div><div class="v num" id="r-target">–</div></div>
-      <div class="metric" id="m-power"><div class="l">LEISTUNG <span style="font-weight:500">(2 s)</span></div><div class="v num" id="r-power">–</div></div>
-      <div class="metric"><div class="l">PULS <span id="r-hrz"></span></div><div class="v num" id="r-hr">–</div></div>
-      <div class="metric" id="m-cad"><div class="l">KADENZ</div><div class="v num" id="r-cad">–</div></div>
+      <div class="metric target"><div class="l">SOLL</div><div class="v num" id="r-target" data-u="">–</div></div>
+      <div class="metric" id="m-power"><div class="l">LEISTUNG <span style="font-weight:500">(2 s)</span></div><div class="v num" id="r-power" data-u="">–</div></div>
+      <div class="metric"><div class="l">PULS <span id="r-hrz"></span></div><div class="v num" id="r-hr" data-u="">–</div></div>
+      <div class="metric" id="m-cad"><div class="l">KADENZ <span id="r-cadt"></span><button class="info-i" type="button" id="r-cadinfo" title="Welche Kadenz ist sinnvoll?" aria-label="Infos zur Kadenz" hidden>i</button></div><div class="v num" id="r-cad" data-u="">–</div></div>
     </div>
     <div class="sub">
       <div class="metric" id="m-segtime"><div class="l">INTERVALL</div><div class="v num" id="r-segtime">–</div></div>
@@ -534,10 +565,11 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <div class="muted" id="s-sub"></div>
     <div id="s-xp"></div><div id="s-score"></div>
     <div class="stats" id="s-stats"></div>
-    <div id="s-ftpdetect"></div><div id="s-feedback"></div><div id="s-extra"></div>
+    <div id="s-ftpdetect"></div><div id="s-feedback"></div><div id="s-extra"></div><div id="s-dec"></div><div id="s-hrq"></div>
     <canvas id="s-chart" style="width:100%;height:330px;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px"></canvas>
     <div class="toolbar">
       <button class="btn primary" id="s-fit">FIT-Datei herunterladen</button>
+      <button class="btn" id="s-desc" title="Titel und Zusammenfassung zum Einfügen in Strava oder Garmin Connect">Titel &amp; Beschreibung kopieren</button>
       <button class="btn" id="s-back">Zurück zu den Trainings</button>
     </div>
     <p class="muted" style="font-size:14px;line-height:1.5;max-width:720px">Lade die FIT-Datei in Garmin Connect hoch (Aktivitäten → Importieren). Ist Strava mit Garmin verknüpft, landet die Fahrt automatisch auch dort.</p>
@@ -550,6 +582,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <div class="feels col" id="bt-list"></div>
   <div class="toolbar" style="justify-content:flex-end"><button class="btn" id="bt-cancel">Abbrechen</button></div>
 </dialog>
+<dialog id="dlg-winfo" style="max-width:760px;width:calc(100% - 32px)"><div id="wi-body"></div><div class="toolbar" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="wi-close">Schliessen</button></div></dialog>
+<dialog id="dlg-cadinfo" style="max-width:640px;width:calc(100% - 32px)"><div id="ci-body"></div><div class="toolbar" style="justify-content:flex-end;margin-top:14px"><button class="btn primary" id="ci-close">Schliessen</button></div></dialog>
 <dialog id="dlg-text">
   <h2 style="margin-top:0" id="tx-title"></h2>
   <input type="text" id="tx-input" maxlength="40" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px;font:inherit;font-size:16px">
@@ -624,7 +658,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(profilePrefix(PROFILE) + k, JSON.stringify(v)); } catch (e) { } },
   del(k) { try { localStorage.removeItem(profilePrefix(PROFILE) + k); } catch (e) { } }
 };
-const settings = Object.assign({ ftp: 200, weight: 75, bikeWeight: 9, beeps: true, autoPause: true, lthr: null, hrMax: null, hudScale: 100, hudOpacity: 92, virtualShift: true }, store.get('settings', {}));
+const settings = Object.assign({ ftp: 200, weight: 75, bikeWeight: 9, beeps: true, autoPause: true, lthr: null, hrMax: null, hudScale: 100, hudOpacity: 92, virtualShift: true, ergCad: 90, ergSoft: 5 }, store.get('settings', {}));
 // FTP-Verlauf: [{t: Unix-Sekunden, ftp, src}]
 if (!store.get('ftpHistory')) store.set('ftpHistory', [{ t: Math.floor(Date.now() / 1000), ftp: settings.ftp, src: 'Startwert' }]);
 function setFtp(ftp, src) {
@@ -686,10 +720,32 @@ function setHr(h) { live.hr = h; live.tHr = clock.now(); }
 const fresh = t => clock.now() - t < 3500;
 const curPower = () => fresh(live.tPower) ? live.power : null;
 const curCad = () => fresh(live.tCad) ? live.cadence : null;
-const curHr = () => fresh(live.tHr) ? live.hr : null;
+const HR_HOLD_MS = 10000;   // Puls ändert sich langsam: kurze Funk-Aussetzer bis 10 s mit dem letzten Wert überbrücken
+const curHr = () => clock.now() - live.tHr < HR_HOLD_MS ? live.hr : null;
 // Angezeigte Leistung: Durchschnitt der letzten 2 Sekunden
 const POWER_AVG_MS = 2000;
 const power3s = () => { const t = clock.now(); const h = live.hist.filter(x => x[0] >= t - POWER_AVG_MS); return h.length && fresh(live.tPower) ? Math.round(h.reduce((a, x) => a + x[1], 0) / h.length) : null; };
+
+/* ---------------- Entwickler: I/O-Log ----------------
+   Ringpuffer aller Bluetooth-Ein- und Ausgaben (Trainer, Puls, Click) und Verbindungsereignisse.
+   ← = vom Gerät, → = an das Gerät, • = Ereignis, ! = Fehler. Ansicht und Export unter ⚙ → Entwickleroptionen. */
+const IOLOG = { buf: [], max: 20000, dropped: 0 };
+const hexOf = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join(' ');
+const u8of = dv => new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+function iolog(dev, dir, msg, bytes) {
+  IOLOG.buf.push({ t: Date.now(), dev, dir, msg, hex: bytes ? hexOf(bytes) : '' });
+  if (IOLOG.buf.length > IOLOG.max) { const n = IOLOG.buf.length - IOLOG.max; IOLOG.buf.splice(0, n); IOLOG.dropped += n; }
+}
+const ioTime = t => { const d = new Date(t); return d.toLocaleTimeString('de-CH', { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0'); };
+const ioLine = (e, raw) => `${ioTime(e.t)}  ${e.dir} ${e.dev.padEnd(8)} ${e.msg}${raw && e.hex ? '   [' + e.hex + ']' : ''}`;
+const FTMS_OPS = { 0x00: 'Steuerung anfordern', 0x01: 'Reset', 0x05: 'Soll-Leistung', 0x07: 'Start/Weiter', 0x08: 'Stopp/Pause', 0x11: 'Simulation', 0x13: 'Spin-down' };
+const FTMS_RES = { 1: 'OK', 2: 'nicht unterstützt', 3: 'ungültiger Parameter', 4: 'fehlgeschlagen', 5: 'keine Berechtigung' };
+function ftmsDesc(b) {
+  const op = FTMS_OPS[b[0]] || 'Befehl 0x' + b[0].toString(16);
+  if (b[0] === 0x05) return `${op} ${b[1] | (b[2] << 8)} W`;
+  if (b[0] === 0x11) { const g = (b[3] | (b[4] << 8)) << 16 >> 16; return `${op} Steigung ${(g / 100).toFixed(2)} %, Crr ${(b[5] / 10000).toFixed(4)}, CwA ${(b[6] / 100).toFixed(2)}`; }
+  return op;
+}
 
 /* ---------------- Bluetooth: Smart-Trainer (FTMS) ---------------- */
 const FTMS = 0x1826, IBD = 0x2AD2, FTMS_CP = 0x2AD9, CPS = 0x1818, CPM = 0x2A63;
@@ -720,8 +776,9 @@ function cpWrite(bytes) {
   if (!trainer.cp) return Promise.resolve();
   trainer.queue = trainer.queue.then(() => {
     const data = new Uint8Array(bytes);
+    iolog('Trainer', '→', ftmsDesc(data), data);
     return trainer.cp.writeValueWithResponse ? trainer.cp.writeValueWithResponse(data) : trainer.cp.writeValue(data);
-  }).catch(e => console.warn('FTMS-Schreibfehler', e));
+  }).catch(e => { console.warn('FTMS-Schreibfehler', e); iolog('Trainer', '!', 'Schreibfehler: ' + e.message); });
   return trainer.queue;
 }
 const ftmsRequestControl = () => cpWrite([0x00]);
@@ -739,13 +796,14 @@ async function connectTrainer() {
   } catch (e) { if (e.name !== 'NotFoundError') toast('Trainer: ' + e.message); setChip('trainer', 'off'); }
 }
 async function setupTrainer() {
-  setChip('trainer', 'busy', 'Verbinde …');
+  setChip('trainer', 'busy', 'Verbinde …'); iolog('Trainer', '•', `Verbinde mit ${trainer.device.name || 'Trainer'} …`);
   const server = await trainer.device.gatt.connect();
   try {
     const svc = await server.getPrimaryService(FTMS);
     const ibd = await svc.getCharacteristic(IBD);
     ibd.addEventListener('characteristicvaluechanged', e => {
       const r = parseIndoorBikeData(e.target.value);
+      iolog('Trainer', '←', `Daten${r.power != null ? ` ${r.power} W` : ''}${r.cadence != null ? ` · ${r.cadence} rpm` : ''}${r.speed != null ? ` · ${r.speed.toFixed(1)} km/h` : ''}`, u8of(e.target.value));
       if (r.power != null) setPower(r.power);
       if (r.cadence != null) setCadence(r.cadence);
       tick();
@@ -754,6 +812,7 @@ async function setupTrainer() {
     trainer.cp = await svc.getCharacteristic(FTMS_CP);
     trainer.cp.addEventListener('characteristicvaluechanged', e => {
       const v = new Uint8Array(e.target.value.buffer);
+      iolog('Trainer', '←', v[0] === 0x80 ? `Antwort auf „${FTMS_OPS[v[1]] || '0x' + v[1].toString(16)}“: ${FTMS_RES[v[2]] || 'Status ' + v[2]}` : 'Steuerpunkt', v);
       if (v[0] === 0x80 && v[2] !== 0x01) console.warn('FTMS-Antwort: Befehl', v[1], 'Status', v[2]);
     });
     await trainer.cp.startNotifications();
@@ -765,6 +824,7 @@ async function setupTrainer() {
     const ch = await svc.getCharacteristic(CPM);
     ch.addEventListener('characteristicvaluechanged', ev => {
       const r = parseCyclingPower(ev.target.value); setPower(r.power);
+      iolog('Trainer', '←', `Leistungsmesser ${r.power} W`, u8of(ev.target.value));
       if (r.revs != null) {
         const c = trainer.crank;
         if (c && r.evt !== c.evt) { const dr = (r.revs - c.revs + 65536) % 65536, dt = ((r.evt - c.evt + 65536) % 65536) / 1024; if (dt > 0) setCadence(Math.round(dr / dt * 60)); }
@@ -776,13 +836,13 @@ async function setupTrainer() {
     trainer.mode = 'power'; trainer.cp = null;
     toast('Trainer liefert nur Leistung – ERG-Steuerung nicht verfügbar.');
   }
-  setChip('trainer', 'on', trainer.device.name || 'Trainer');
+  setChip('trainer', 'on', trainer.device.name || 'Trainer'); iolog('Trainer', '•', `Verbunden (${trainer.mode === 'ftms' ? 'FTMS mit Steuerung' : 'nur Leistung'})`);
 }
 async function onTrainerDisconnect() {
-  trainer.cp = null; setChip('trainer', 'busy', 'Getrennt – verbinde neu …');
+  trainer.cp = null; setChip('trainer', 'busy', 'Getrennt – verbinde neu …'); iolog('Trainer', '!', 'Verbindung getrennt');
   for (let i = 0; i < 5; i++) {
     await new Promise(r => setTimeout(r, 1500 * (i + 1)));
-    try { await setupTrainer(); return; } catch (e) { }
+    try { await setupTrainer(); return; } catch (e) { iolog('Trainer', '!', `Neuverbindung ${i + 1}/5 fehlgeschlagen: ${e.message}`); }
   }
   setChip('trainer', 'off', 'Trainer verbinden'); toast('Verbindung zum Trainer verloren.');
 }
@@ -839,6 +899,7 @@ function onClickPress(bit) {
 function onClickRelease(bit) { if (click.rep?.[bit]) { clearTimeout(click.rep[bit]); delete click.rep[bit]; } }
 function onClickAsync(p, dv) {
   const b = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength); let map = null;
+  iolog('Click', '←', `${p.name}: Nachricht 0x${b[0].toString(16)}`, b);
   if (b[0] === 0x23) { const v = pbField(b, 1, 1); map = v === null ? null : (v ?? 0); }
   else if (b[0] === 0x37) { const plus = pbField(b, 1, 1) ?? 0, minus = pbField(b, 1, 2) ?? 0; map = 0xffffffff & ~(plus === 0 ? 0x1000 : 0) & ~(minus === 0 ? 0x0100 : 0); }   // Click v1 → gleiche Bits wie v2
   if (map === null) return;
@@ -848,7 +909,7 @@ function onClickAsync(p, dv) {
   p.map = map;
 }
 function clickWrite(p, bytes) {
-  p.q = (p.q || Promise.resolve()).then(() => { if (!p.rx) return; const d = new Uint8Array(bytes); return p.rx.properties.writeWithoutResponse ? p.rx.writeValueWithoutResponse(d) : p.rx.writeValueWithResponse(d); }).catch(() => { });
+  p.q = (p.q || Promise.resolve()).then(() => { if (!p.rx) return; const d = new Uint8Array(bytes); iolog('Click', '→', `${p.name}: ${d[0] === 0x52 ? 'RideOn (Handshake/Keepalive)' : 'Befehl'}`, d); return p.rx.properties.writeWithoutResponse ? p.rx.writeValueWithoutResponse(d) : p.rx.writeValueWithResponse(d); }).catch(() => { });
   return p.q;
 }
 async function setupClickPod(p) {
@@ -869,7 +930,7 @@ async function setupClickPod(p) {
   await clickWrite(p, p.hello);
   if (v2 && settings.clickActivate) { await clickWrite(p, [0x00, 0x08, 0x00]); await clickWrite(p, [0x00, 0x08, 0x10]); }
   clearInterval(p.timer); p.timer = setInterval(() => { if (p.connected) clickWrite(p, p.hello); }, 3000);
-  updateClickChip();
+  updateClickChip(); iolog('Click', '•', `${p.name}: verbunden (${v2 ? 'v2' : 'v1'})`);
 }
 function updateClickChip() {
   const n = click.pods.filter(p => p.connected).length, busy = click.pods.some(p => !p.connected && p.retrying);
@@ -888,7 +949,7 @@ async function connectClick() {
     p = { device, name: `${device.name || 'Click'} ${click.pods.length + 1}`, map: 0xffffffff, connected: false };
     click.pods.push(p);
     device.addEventListener('gattserverdisconnected', async () => {
-      p.connected = false; p.rx = null; clearInterval(p.timer); p.retrying = true; updateClickChip();
+      p.connected = false; p.rx = null; clearInterval(p.timer); p.retrying = true; updateClickChip(); iolog('Click', '!', `${p.name}: Verbindung getrennt`);
       for (let i = 0; i < 5; i++) { await new Promise(r => setTimeout(r, 1500 * (i + 1))); try { await setupClickPod(p); p.retrying = false; return; } catch (e) { } }
       p.retrying = false; updateClickChip(); toast(`${p.name} getrennt – Taste drücken und neu verbinden.`);
     });
@@ -902,25 +963,79 @@ async function connectClick() {
 }
 
 /* ---------------- Bluetooth: Pulsgurt ---------------- */
+/* ---------------- Bluetooth: Pulsgurt ----------------
+   Stabilität: Watchdog (kommt 8 s nichts, wird aktiv neu verbunden), Neuverbindung ohne Versuchslimit mit
+   wachsender Pause (max. 10 s), Verbindungs-Timeout, Hautkontakt-Erkennung, Statistik pro Fahrt. */
+const HR_WATCHDOG_MS = 8000, HR_CONNECT_TIMEOUT_MS = 12000;
+const hrDev = { device: null, ch: null, lastAt: 0, contact: null, state: 'off', wd: null, gen: 0, manualOff: false };
+function parseHr(dv) {
+  const f = dv.getUint8(0); let o = 1;
+  const hr = f & 0x01 ? dv.getUint16(o, true) : dv.getUint8(o); o += f & 0x01 ? 2 : 1;
+  const contact = f & 0x04 ? !!(f & 0x02) : null;            // null = Gurt meldet keinen Kontaktstatus
+  if (f & 0x08) o += 2;                                       // Energy Expended
+  const rr = []; if (f & 0x10) for (; o + 1 < dv.byteLength; o += 2) rr.push(Math.round(dv.getUint16(o, true) / 1024 * 1000));
+  return { hr, contact, rr };
+}
+const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(what + ': Zeitüberschreitung')), ms))]);
+function onHrData(e) {
+  const v = e.target.value, r = parseHr(v);
+  hrDev.lastAt = clock.now();
+  if (r.contact !== hrDev.contact) { if (hrDev.contact != null || r.contact === false) iolog('Puls', r.contact === false ? '!' : '•', r.contact === false ? 'Kein Hautkontakt – Elektroden befeuchten / Gurt enger' : 'Hautkontakt wieder da'); hrDev.contact = r.contact; updateHrChip(); }
+  iolog('Puls', '←', `${r.hr} bpm${r.contact === false ? ' · kein Kontakt' : ''}${r.rr.length ? ' · RR ' + r.rr.join('/') + ' ms' : ''}`, u8of(v));
+  if (r.hr > 0 && r.contact !== false) setHr(r.hr);
+}
+function updateHrChip() {
+  if (hrDev.state === 'on') setChip('hr', 'on', (hrDev.device?.name || 'Puls') + (hrDev.contact === false ? ' · kein Kontakt' : ''));
+}
+async function setupHr() {
+  const gen = ++hrDev.gen;
+  hrDev.state = 'busy'; setChip('hr', 'busy', 'Verbinde …'); iolog('Puls', '•', `Verbinde mit ${hrDev.device.name || 'Pulsgurt'} …`);
+  const s = await withTimeout(hrDev.device.gatt.connect(), HR_CONNECT_TIMEOUT_MS, 'Verbinden');
+  const ch = await withTimeout((await s.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement'), HR_CONNECT_TIMEOUT_MS, 'Dienst');
+  ch.oncharacteristicvaluechanged = onHrData;                 // Zuweisung statt addEventListener: keine doppelten Listener nach Neuverbindung
+  await withTimeout(ch.startNotifications(), HR_CONNECT_TIMEOUT_MS, 'Benachrichtigungen');
+  if (gen !== hrDev.gen) return;
+  hrDev.ch = ch; hrDev.lastAt = clock.now(); hrDev.state = 'on'; updateHrChip(); iolog('Puls', '•', 'Verbunden');
+  clearInterval(hrDev.wd);
+  hrDev.wd = setInterval(() => {
+    // Watchdog: Verbindung steht laut Windows noch, aber es kommen keine Werte mehr → aktiv neu verbinden
+    if (hrDev.state === 'on' && clock.now() - hrDev.lastAt > HR_WATCHDOG_MS) {
+      iolog('Puls', '!', `Seit ${Math.round((clock.now() - hrDev.lastAt) / 1000)} s keine Daten – verbinde neu`);
+      hrReconnect('Watchdog');
+    }
+  }, 1000);
+}
+async function hrReconnect(why) {
+  if (hrDev.state === 'reconnecting' || hrDev.manualOff || !hrDev.device) return;
+  hrDev.state = 'reconnecting'; clearInterval(hrDev.wd);
+  if (ride.active) ride.hrDrops = (ride.hrDrops || 0) + 1;
+  setChip('hr', 'busy', 'Getrennt – verbinde neu …');
+  try { hrDev.device.gatt.connected && hrDev.device.gatt.disconnect(); } catch (e) { }
+  for (let i = 0; ; i++) {
+    const wait = Math.min(10000, 1000 * (i + 1));
+    await new Promise(r => setTimeout(r, wait));
+    if (hrDev.manualOff) return;
+    try { hrDev.state = 'busy'; await setupHr(); iolog('Puls', '•', `Wieder verbunden nach ${i + 1} Versuch${i ? 'en' : ''} (${why})`); return; }
+    catch (e) {
+      hrDev.state = 'reconnecting'; setChip('hr', 'busy', `Verbinde neu … (Versuch ${i + 2})`);
+      iolog('Puls', '!', `Neuverbindung ${i + 1} fehlgeschlagen: ${e.message}`);
+      try { hrDev.device.gatt.disconnect(); } catch (_) { }
+      // Ohne laufende Fahrt nach ~2 min aufgeben, während einer Fahrt unbegrenzt weiter versuchen
+      if (!ride.active && i >= 12) { hrDev.state = 'off'; setChip('hr', 'off', 'Puls verbinden'); toast('Pulsgurt nicht erreichbar – Gurt anlegen und neu verbinden.'); return; }
+    }
+  }
+}
 async function connectHr() {
   if (!navigator.bluetooth) { toast('Web Bluetooth fehlt. Bitte Chrome oder Edge verwenden.'); return; }
   try {
     const device = await navigator.bluetooth.requestDevice({ filters: [{ services: ['heart_rate'] }] });
-    const setup = async () => {
-      setChip('hr', 'busy', 'Verbinde …');
-      const s = await device.gatt.connect();
-      const ch = await (await s.getPrimaryService('heart_rate')).getCharacteristic('heart_rate_measurement');
-      ch.addEventListener('characteristicvaluechanged', e => { const v = e.target.value; setHr(v.getUint8(0) & 1 ? v.getUint16(1, true) : v.getUint8(1)); });
-      await ch.startNotifications();
-      setChip('hr', 'on', device.name || 'Puls');
-    };
-    device.addEventListener('gattserverdisconnected', async () => {
-      setChip('hr', 'busy', 'Getrennt – verbinde neu …');
-      for (let i = 0; i < 5; i++) { await new Promise(r => setTimeout(r, 1500 * (i + 1))); try { await setup(); return; } catch (e) { } }
-      setChip('hr', 'off', 'Puls verbinden');
-    });
-    await setup();
-  } catch (e) { if (e.name !== 'NotFoundError') toast('Puls: ' + e.message); setChip('hr', 'off', 'Puls verbinden'); }
+    if (hrDev.device !== device) {
+      hrDev.device = device;
+      device.addEventListener('gattserverdisconnected', () => { if (hrDev.state === 'on' || hrDev.state === 'busy') { iolog('Puls', '!', 'Verbindung getrennt'); hrReconnect('getrennt'); } });
+    }
+    hrDev.manualOff = false;
+    await setupHr();
+  } catch (e) { if (e.name !== 'NotFoundError') { toast('Puls: ' + e.message); iolog('Puls', '!', 'Verbinden fehlgeschlagen: ' + e.message); } hrDev.state = 'off'; setChip('hr', 'off', 'Puls verbinden'); }
 }
 
 function setChip(which, state, label) {
@@ -951,7 +1066,7 @@ function demoStep(dt) {
   const target = r && !r.paused ? (gearModeActive() ? gearPower(demo.cad) : (trainer.demoTarget || 0)) : 0;
   demo.p += (target - demo.p) * Math.min(1, dt * 1.5);
   const p = Math.max(0, demo.p + (Math.random() - .5) * 8);
-  const hrT = 58 + 115 * Math.min(1.35, p / settings.ftp);
+  const hrT = 58 + 115 * Math.min(1.35, p / settings.ftp) + (r && !r.paused ? Math.min(12, r.elapsed / 60 * 0.08) : 0);   // leichter Drift für Pa:Hr
   demo.hr += (hrT - demo.hr) * Math.min(1, dt / 22);
   setPower(Math.round(p)); setCadence(Math.round(demo.cad)); setHr(Math.round(demo.hr));
 }
@@ -1882,12 +1997,13 @@ function beginRide(w, readiness) {
   if (!isTest && fDay !== 1) notes.push(`Tagesform „${readiness.label}“ ${fDay > 1 ? '+' : ''}${Math.round((fDay - 1) * 100)} %`);
   if (fCat !== 1) notes.push(`gelernt für ${ADAPT_CATS[w.cat]} ${fCat > 1 ? '+' : ''}${Math.round((fCat - 1) * 1000) / 10} %`);
   Object.assign(ride, {
-    active: true, w, total: w.open ? Infinity : totalDur(w), elapsed: 0, paused: false, started: false, intensity: startInt, startInt, intAcc: 0, intT: 0, workSkips: 0, readiness: readiness.v,
+    active: true, w, total: w.open ? Infinity : totalDur(w), elapsed: 0, hrDrops: 0, paused: false, started: false, intensity: startInt, startInt, intAcc: 0, intT: 0, workSkips: 0, readiness: readiness.v,
     gear: mapGear(w.route ? 8 : 17), forceGear: !!w.route || (settings.virtualShift && !w.test), segIdx: -1, lastBeep: null, samples: [], lastRecSec: null, dist: 0, startUnix: null, hudRouteSent: false, hudTraceAt: 0,
     lastPersist: 0, segStarts: (() => { let a = 0; return w.segs.map(s => { const st = a; a += s.dur; return st; }); })()
   });
   trainer.lastSent = null;
   if (DESKTOP) DESKTOP.rideActive(true);
+  iolog('App', '•', `Fahrt gestartet: ${ride.w.name}`);
   showView('ride'); $('#r-name').textContent = w.name + (notes.length ? ' · Intensität angepasst: ' + notes.join(', ') : ''); sizeCanvas($('#chart'));
   render();
 }
@@ -1917,10 +2033,23 @@ function sendControl() {
   else w = ergTargetAt(ride.elapsed + 1.5);       // kleiner Vorlauf, damit der Trainer pünktlich umstellt
   w = Math.round(w);
   const now = clock.now();
+  w = softStart(w, now);
   if (trainer.lastSent === null || Math.abs(w - trainer.lastSent) >= 2 || now - trainer.lastSentAt > 10000) {
     trainer.lastSent = w; trainer.lastSentAt = now; trainer.demoTarget = w;
     if (trainer.mode === 'ftms') ftmsTargetPower(w);
   }
+}
+
+// Weicher Einstieg: Springt das ERG-Soll um mindestens 15 W nach oben, steigt die Leistung linear über
+// settings.ergSoft Sekunden an statt schlagartig. Senkungen gelten sofort. Nicht im Gang-Modus und nicht bei Tests.
+const SOFT_MIN_STEP = 15;
+function softStart(w, now) {
+  const dur = (settings.ergSoft || 0) * 1000, sf = ride.soft;
+  if (!dur || ride.paused || gearModeActive() || ride.w.test) { ride.soft = null; return w; }
+  if (sf && w === sf.to) { const f = (now - sf.at) / dur; if (f >= 1) { ride.soft = null; return w; } return Math.round(sf.from + (sf.to - sf.from) * f); }
+  const base = sf ? Math.round(sf.from + (sf.to - sf.from) * Math.min(1, (now - sf.at) / dur)) : trainer.lastSent;
+  if (base != null && base > 0 && w - base >= SOFT_MIN_STEP) { ride.soft = { from: base, to: w, at: now }; iolog('App', '•', `Weicher Einstieg ${base} → ${w} W über ${settings.ergSoft} s`); return base; }
+  ride.soft = null; return w;
 }
 
 let lastTickMs = null;
@@ -1981,13 +2110,14 @@ function finishRide() {
   if (!ride.active) return;
   ride.active = false;
   if (DESKTOP) DESKTOP.rideActive(false);
+  iolog('App', '•', `Fahrt beendet nach ${fmtTime(Math.round(ride.elapsed))}${ride.hrDrops ? ` · Pulsgurt ${ride.hrDrops}× getrennt` : ''}`);
   pushHud(idleHudState());
   if (trainer.mode === 'ftms') ftmsSimulation(0);
   trainer.lastSent = null;
   const result = { name: ride.w.name, ftp: settings.ftp, test: ride.w.test, labels: ride.w.segs.map(s => s.label || ''), samples: ride.samples,
     route: !!ride.w.route, lthr: settings.lthr, segDur: ride.w.segs.map(x => x.dur), open: !!ride.w.open,
     cat: ride.w.cat, startInt: ride.startInt, avgInt: ride.intT > 60 ? ride.intAcc / ride.intT : ride.startInt, workSkips: ride.workSkips, readiness: ride.readiness,
-    completion: ride.w.open ? 1 : Math.min(1, ride.elapsed / ride.total), rated: false };
+    completion: ride.w.open ? 1 : Math.min(1, ride.elapsed / ride.total), rated: false, hrDrops: ride.hrDrops || 0 };
   store.del('activeRide');
   if (result.samples.length < 10) { toast('Zu kurz – nichts gespeichert.'); showView('library'); return; }
   store.set('lastRide', result);
@@ -1997,7 +2127,8 @@ function finishRide() {
   const lvBefore = levelOf(totalXp()), rkBefore = seasonRank(result.samples[0].t);
   if (ride.w.route) { result.prInfo = recordRoutePr(result, ride.w); result.routeId = ride.w.routeId || ride.w.id; }
   const entry = { date: result.samples[0].t, score: sc ? sc.total : null, cat: result.cat, readiness: result.readiness, name: result.name, dur: sum.dur, np: sum.np, tss: sum.tss, avgP: sum.avgP, best300: sum.best300, maxHr: sum.maxHr,
-    vo2: sum.dur >= 300 ? +vo2FromPower(sum.best300, settings.weight).toFixed(1) : null, diff: workoutDifficulty(ride.w) || null, plan: ride.w.planIdx != null || undefined, pr: result.prInfo?.pr || undefined };
+    vo2: sum.dur >= 300 ? +vo2FromPower(sum.best300, settings.weight).toFixed(1) : null, diff: workoutDifficulty(ride.w) || null, plan: ride.w.planIdx != null || undefined, pr: result.prInfo?.pr || undefined,
+    dec: sum.dec && sum.dec.pct != null ? sum.dec.pct : undefined, ef: sum.dec && sum.dec.pct != null ? sum.dec.ef : undefined };
   hist.unshift(entry);
   store.set('history', hist.slice(0, 3000));
   let bonus = [];
@@ -2010,6 +2141,56 @@ function finishRide() {
 }
 
 /* ---------------- Auswertung ---------------- */
+// Aerobe Entkopplung (Pa:Hr) nach Friel: Efficiency Factor (NP / Ø Puls) der 1. vs. 2. Hälfte.
+// Nur für lange, gleichmässige, eher lockere Fahrten aussagekräftig. Einfahren (10 min) und Ausfahren (5 min) werden ignoriert.
+const DEC_SKIP_START = 600, DEC_SKIP_END = 300, DEC_MIN = 40 * 60;
+function decoupling(r) {
+  if (r.test) return null;
+  const s = r.samples, a = DEC_SKIP_START, b = s.length - DEC_SKIP_END;
+  if (b - a < DEC_MIN) return { why: `Zu kurz – nötig sind mindestens ${Math.round((DEC_MIN + DEC_SKIP_START + DEC_SKIP_END) / 60)} min Fahrzeit.` };
+  const w = s.slice(a, b), withHr = w.filter(x => x.hr != null && x.hr > 0);
+  if (withHr.length < w.length * 0.9) return { why: 'Zu wenig Pulsdaten (Gurt verbunden?).' };
+  const np = arr => { const P = arr.map(x => x.p || 0); if (P.length < 30) return 0; const roll = []; let acc = 0;
+    for (let i = 0; i < P.length; i++) { acc += P[i]; if (i >= 30) acc -= P[i - 30]; if (i >= 29) roll.push(acc / 30); }
+    return Math.pow(roll.reduce((x, y) => x + y ** 4, 0) / roll.length, 0.25); };
+  const mean = arr => arr.reduce((x, y) => x + y, 0) / arr.length;
+  const avgP = mean(w.map(x => x.p || 0)), npAll = np(w), IF = npAll / r.ftp, vi = avgP > 0 ? npAll / avgP : 9;
+  if (IF > 0.85) return { why: `Zu intensiv (IF ${IF.toFixed(2)}) – die Kennzahl ist für lockere Ausdauerfahrten gedacht.` };
+  if (vi > 1.1) return { why: `Zu unregelmässig (VI ${vi.toFixed(2)}) – Intervalle verfälschen die Kennzahl.` };
+  const half = Math.floor(w.length / 2), h1 = w.slice(0, half), h2 = w.slice(half);
+  const hr = arr => mean(arr.filter(x => x.hr != null && x.hr > 0).map(x => x.hr));
+  const ef1 = np(h1) / hr(h1), ef2 = np(h2) / hr(h2);
+  if (!isFinite(ef1) || !isFinite(ef2) || ef1 <= 0) return { why: 'Keine gültigen Leistungs- oder Pulsdaten.' };
+  return { pct: +((ef1 - ef2) / ef1 * 100).toFixed(1), ef: +(npAll / hr(w)).toFixed(2), ef1: +ef1.toFixed(2), ef2: +ef2.toFixed(2),
+    hr1: Math.round(hr(h1)), hr2: Math.round(hr(h2)), p1: Math.round(np(h1)), p2: Math.round(np(h2)), min: Math.round(w.length / 60) };
+}
+const decClass = pct => pct < 5 ? { c: 'var(--z3)', l: 'gut', t: 'deine aerobe Basis trägt diese Dauer' } : pct <= 8 ? { c: 'var(--z4)', l: 'mässig', t: 'Dauer oder Intensität an der Grenze deiner Grundausdauer' } : { c: 'var(--z6)', l: 'hoch', t: 'die Belastung überfordert die aerobe Basis noch (oder es war zu warm)' };
+function renderDecoupling(r, m) {
+  const box = $('#s-dec'); box.innerHTML = '';
+  const d = m.dec;
+  if (!d) return;
+  if (d.pct == null) { if (r.cat === 'base') box.innerHTML = `<div class="banner" style="display:block"><b>Aerobe Entkopplung (Pa:Hr):</b> nicht berechnet. <span class="muted">${esc(d.why)}</span></div>`; return; }
+  const k = decClass(d.pct);
+  const prev = store.get('history', []).filter(h => h.dec != null && h.date < r.samples[0].t).sort((a, b) => b.date - a.date).slice(0, 5);
+  const trend = prev.length ? `<div class="muted" style="margin-top:8px;font-size:13px">Frühere Fahrten: ${prev.map(h => `${fmtDate(h.date)} <b style="color:${decClass(h.dec).c}">${h.dec.toFixed(1)} %</b>${h.ef ? ` (EF ${h.ef.toFixed(2)})` : ''}`).join(' · ')}</div>` : '';
+  box.innerHTML = `<div class="banner" style="display:block">
+    <b>Aerobe Entkopplung (Pa:Hr): <span style="color:${k.c}">${d.pct.toFixed(1)} %</span></b> – <b style="color:${k.c}">${k.l}</b> – ${k.t}.<button class="info-i" type="button" aria-label="Erklärung anzeigen" aria-expanded="false" title="Erklärung">i</button>
+    <div class="info-more muted" hidden>Ausgewertet: ${d.min} min ohne Ein- und Ausfahren. 1. Hälfte ${d.p1} W bei ${d.hr1} bpm (EF ${d.ef1.toFixed(2)}), 2. Hälfte ${d.p2} W bei ${d.hr2} bpm (EF ${d.ef2.toFixed(2)}).
+    Unter 5 % gilt als solide Grundausdauer (Faustregel nach Friel). Vergleiche nur Fahrten mit ähnlicher Dauer, Leistung und Kühlung – Wärme treibt den Puls stark.</div>${trend}</div>`;
+  const ib = box.querySelector('.info-i'), im = box.querySelector('.info-more');
+  ib.onclick = () => { im.hidden = !im.hidden; ib.setAttribute('aria-expanded', String(!im.hidden)); ib.classList.toggle('on', !im.hidden); };
+}
+
+// Pulsdaten-Qualität: zeigt, wie viel Puls fehlt und wie oft der Gurt getrennt war
+function renderHrQuality(r) {
+  const box = $('#s-hrq'); box.innerHTML = '';
+  const s = r.samples, have = s.filter(x => x.hr != null).length, miss = s.length - have, drops = r.hrDrops || 0;
+  if (!have || (miss < 5 && !drops)) return;
+  const pct = Math.round(miss / s.length * 100);
+  box.innerHTML = `<div class="banner" style="display:block"><b>Pulsdaten:</b> ${miss >= 5 ? `${fmtTime(miss)} ohne Werte (${pct} %)` : 'vollständig'}${drops ? ` · Gurt ${drops}× getrennt und neu verbunden` : ''}.
+    <span class="muted">Details zu Abbrüchen und Hautkontakt: ⚙ → Entwickleroptionen → I/O-Log (vor dem Schliessen der App speichern).</span></div>`;
+}
+
 function summarize(r) {
   const s = r.samples, n = s.length, P = s.map(x => x.p || 0);
   const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
@@ -2020,7 +2201,7 @@ function summarize(r) {
   const best60 = bestOver(60), best300 = bestOver(300), best1200 = bestOver(1200), best3600 = bestOver(3600);
   const IF = np / r.ftp, tss = n * np * IF / (r.ftp * 3600) * 100;
   return { dur: n, elapsed: s[n - 1].t - s[0].t + 1, avgP: Math.round(avg(P)), maxP: Math.max(...P), np: Math.round(np), IF, tss: Math.round(tss), kj: Math.round(P.reduce((a, b) => a + b, 0) / 1000),
-    avgHr: hrs.length ? Math.round(avg(hrs)) : null, maxHr: hrs.length ? Math.max(...hrs) : null, avgCad: cads.length ? Math.round(avg(cads)) : null, dist: s[n - 1].d, best60: Math.round(best60), best300: Math.round(best300), best1200: Math.round(best1200), best3600: Math.round(best3600) };
+    avgHr: hrs.length ? Math.round(avg(hrs)) : null, maxHr: hrs.length ? Math.max(...hrs) : null, avgCad: cads.length ? Math.round(avg(cads)) : null, dist: s[n - 1].d, best60: Math.round(best60), best300: Math.round(best300), best1200: Math.round(best1200), best3600: Math.round(best3600), dec: decoupling(r) };
 }
 
 let lastResult = null;
@@ -2029,12 +2210,14 @@ function showSummary(r) {
   $('#s-title').textContent = r.name;
   $('#s-sub').textContent = new Date(r.samples[0].t * 1000).toLocaleString('de-CH');
   const st = [['Dauer', fmtTime(m.dur)], ['Ø Leistung', m.avgP + ' W'], ['Normalized Power', m.np + ' W'], ['Max Leistung', m.maxP + ' W'], ['Intensität (IF)', m.IF.toFixed(2)],
-    ['Training Load (TSS)', m.tss], ['Arbeit', m.kj + ' kJ'], ['Ø Puls', m.avgHr ?? '–'], ['Max Puls', m.maxHr ?? '–'], ['Ø Kadenz', m.avgCad ?? '–'], ['Distanz (virtuell)', (m.dist / 1000).toFixed(1) + ' km']];
+    ['Training Load (TSS)', m.tss], ['Arbeit', m.kj + ' kJ'], ['Ø Puls', m.avgHr != null ? m.avgHr + ' bpm' : '–'], ['Max Puls', m.maxHr != null ? m.maxHr + ' bpm' : '–'], ['Ø Kadenz', m.avgCad != null ? m.avgCad + ' rpm' : '–'], ['Distanz (virtuell)', (m.dist / 1000).toFixed(1) + ' km']];
   $('#s-stats').innerHTML = st.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join('');
   $('#s-extra').innerHTML = '';
   renderXpBox(r);
   renderScore(r);
   renderFeedback(r, m);
+  renderDecoupling(r, m);
+  renderHrQuality(r);
   if (r.test === 'ramp' && m.best60) {
     const ftp = Math.round(m.best60 * 0.75);
     $('#s-extra').innerHTML = `<div class="banner">Beste 1-Minuten-Leistung: <b>${m.best60} W</b> → geschätzte FTP <b>${ftp} W</b> <button class="btn primary small" id="s-ftp">Als FTP übernehmen</button></div>`;
@@ -2073,30 +2256,35 @@ function showSummary(r) {
 }
 
 /* ---------------- FIT-Export ---------------- */
-const FIT_EPOCH = 631065600, ENUM = 0x00, U8 = 0x02, U16 = 0x84, U32 = 0x86, U32Z = 0x8C;
+const FIT_EPOCH = 631065600, ENUM = 0x00, U8 = 0x02, U16 = 0x84, U32 = 0x86, U32Z = 0x8C, STR = 0x07;
+// Titel für Garmin Connect & Co.: Garmin übernimmt den Workout-Namen (workout.wkt_name) als Aktivitätsnamen. Strava ignoriert Namen in FIT-Dateien.
+const fitTitle = r => `Gladius · ${r.name}`;
+const utf8z = (str, max = 64) => { let b = Array.from(new TextEncoder().encode(str)); if (b.length > max - 1) { b = b.slice(0, max - 1); while (b.length && (b[b.length - 1] & 0xC0) === 0x80) b.pop(); if (b.length && b[b.length - 1] >= 0xC0) b.pop(); } return [...b, 0]; };
 function fitCrc(crc, byte) {
   const T = [0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401, 0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400];
   let t = T[crc & 0xF]; crc = (crc >> 4) & 0x0FFF; crc = crc ^ t ^ T[byte & 0xF];
   t = T[crc & 0xF]; crc = (crc >> 4) & 0x0FFF; return crc ^ t ^ T[(byte >> 4) & 0xF];
 }
 function encodeFit(r) {
-  const m = summarize(r), out = [];
+  const m = summarize(r), out = [], title = utf8z(fitTitle(r)), prod = utf8z('Gladius');
   const put = (v, size) => { for (let i = 0; i < size; i++) out.push(Number((BigInt(Math.round(v)) >> BigInt(8 * i)) & 255n)); };
   const DEF = {
-    fileId: { l: 0, g: 0, f: [[0, 1, ENUM], [1, 2, U16], [2, 2, U16], [3, 4, U32Z], [4, 4, U32]] },
+    fileId: { l: 0, g: 0, f: [[0, 1, ENUM], [1, 2, U16], [2, 2, U16], [3, 4, U32Z], [4, 4, U32], [8, prod.length, STR]] },
+    workout: { l: 6, g: 26, f: [[8, title.length, STR], [4, 1, ENUM], [11, 1, ENUM]] },
     event: { l: 1, g: 21, f: [[253, 4, U32], [0, 1, ENUM], [1, 1, ENUM]] },
     record: { l: 2, g: 20, f: [[253, 4, U32], [7, 2, U16], [3, 1, U8], [4, 1, U8], [6, 2, U16], [5, 4, U32], [2, 2, U16]] },
     lap: { l: 3, g: 19, f: [[253, 4, U32], [2, 4, U32], [7, 4, U32], [8, 4, U32], [9, 4, U32], [19, 2, U16], [20, 2, U16], [15, 1, U8], [16, 1, U8], [17, 1, U8], [11, 2, U16], [0, 1, ENUM], [1, 1, ENUM], [25, 1, ENUM], [39, 1, ENUM]] },
-    session: { l: 4, g: 18, f: [[253, 4, U32], [2, 4, U32], [7, 4, U32], [8, 4, U32], [9, 4, U32], [5, 1, ENUM], [6, 1, ENUM], [0, 1, ENUM], [1, 1, ENUM], [20, 2, U16], [21, 2, U16], [16, 1, U8], [17, 1, U8], [18, 1, U8], [11, 2, U16], [34, 2, U16], [35, 2, U16], [36, 2, U16], [45, 2, U16], [25, 2, U16], [26, 2, U16]] },
+    session: { l: 4, g: 18, f: [[253, 4, U32], [2, 4, U32], [7, 4, U32], [8, 4, U32], [9, 4, U32], [5, 1, ENUM], [6, 1, ENUM], [0, 1, ENUM], [1, 1, ENUM], [20, 2, U16], [21, 2, U16], [16, 1, U8], [17, 1, U8], [18, 1, U8], [11, 2, U16], [34, 2, U16], [35, 2, U16], [36, 2, U16], [45, 2, U16], [25, 2, U16], [26, 2, U16], [110, title.length, STR]] },
     activity: { l: 5, g: 34, f: [[253, 4, U32], [0, 4, U32], [1, 2, U16], [2, 1, ENUM], [3, 1, ENUM], [4, 1, ENUM], [5, 4, U32]] },
   };
   const def = d => { out.push(0x40 | d.l, 0, 0); put(d.g, 2); out.push(d.f.length); for (const [n, s, b] of d.f) out.push(n, s, b); };
-  const data = (d, vals) => { out.push(d.l); d.f.forEach(([, s], i) => put(vals[i], s)); };
+  const data = (d, vals) => { out.push(d.l); d.f.forEach(([, s], i) => Array.isArray(vals[i]) ? out.push(...vals[i]) : put(vals[i], s)); };
   const inv = (v, size) => v == null ? (size === 1 ? 0xFF : size === 2 ? 0xFFFF : 0xFFFFFFFF) : v;
   const s = r.samples, ft = t => t - FIT_EPOCH, t0 = s[0].t, tEnd = s[s.length - 1].t;
   const tz = -new Date(t0 * 1000).getTimezoneOffset() * 60;
   for (const d of Object.values(DEF)) def(d);
-  data(DEF.fileId, [4, 255, 1, (t0 % 4000000000) || 1, ft(t0)]);
+  data(DEF.fileId, [4, 255, 1, (t0 % 4000000000) || 1, ft(t0), prod]);
+  data(DEF.workout, [title, 2, r.route ? 58 : 6]);
   data(DEF.event, [ft(t0), 0, 0]);
   // Runden = Workout-Abschnitte (aufeinanderfolgende Samples mit gleichem Abschnitt)
   let lapStart = 0, laps = 0;
@@ -2114,7 +2302,7 @@ function encodeFit(r) {
     if (i === s.length - 1 || s[i + 1].seg !== x.seg) { writeLap(lapStart, i); lapStart = i + 1; }
   }
   data(DEF.event, [ft(tEnd), 0, 4]);
-  data(DEF.session, [ft(tEnd), ft(t0), m.elapsed * 1000, m.dur * 1000, Math.round(m.dist * 100), 2, r.route ? 58 : 6, 8, 1, m.avgP, m.maxP, inv(m.avgHr, 1), inv(m.maxHr, 1), inv(m.avgCad, 1), m.kj, m.np, m.tss * 10, Math.round(m.IF * 1000), r.ftp, 0, laps]);
+  data(DEF.session, [ft(tEnd), ft(t0), m.elapsed * 1000, m.dur * 1000, Math.round(m.dist * 100), 2, r.route ? 58 : 6, 8, 1, m.avgP, m.maxP, inv(m.avgHr, 1), inv(m.maxHr, 1), inv(m.avgCad, 1), m.kj, m.np, m.tss * 10, Math.round(m.IF * 1000), r.ftp, 0, laps, title]);
   data(DEF.activity, [ft(tEnd), m.dur * 1000, 1, 0, 26, 1, ft(tEnd) + tz]);
   const hdr = [14, 0x10, 0x54, 0x08]; const size = out.length;
   hdr.push(size & 255, (size >> 8) & 255, (size >> 16) & 255, (size >>> 24) & 255, 0x2E, 0x46, 0x49, 0x54);
@@ -2291,6 +2479,7 @@ body{background:#0d1014;color:#e9edf2;font-family:"Segoe UI",system-ui,sans-seri
 .m{display:flex;flex-direction:column;justify-content:center;min-width:0}
 .l{font-size:max(9px,2.6vw);letter-spacing:.12em;color:#8b97a7;font-weight:700}
 .v{font-size:min(13vw,40vh);font-weight:800;line-height:1}
+.v[data-u]:not([data-u=''])::after{content:attr(data-u);font-size:.35em;font-weight:700;opacity:.7;margin-left:.15em}
 .t .v{color:#ff7a2f}.good .v{color:#3ecf8e}.low .v{color:#ff5c5c}.high .v{color:#ffc53d}
 .bar{height:5px;background:#2a333f;border-radius:3px;overflow:hidden}.bar div{height:100%;background:#ff7a2f;width:0}
 .foot{display:flex;gap:10px;align-items:center;font-size:max(11px,3.6vw);white-space:nowrap;overflow:hidden}
@@ -2302,7 +2491,7 @@ const HUD_HTML = `<div class="row">
 <div class="m t"><div class="l">SOLL</div><div class="v" id="h-target">–</div></div>
 <div class="m" id="h-pw"><div class="l">IST</div><div class="v" id="h-power">–</div></div>
 <div class="m"><div class="l">PULS <span id="h-hrz"></span></div><div class="v" id="h-hr">–</div></div>
-<div class="m" id="h-cd"><div class="l">KADENZ</div><div class="v" id="h-cad">–</div></div></div>
+<div class="m" id="h-cd"><div class="l">KADENZ <span id="h-cadt"></span></div><div class="v" id="h-cad">–</div></div></div>
 <div class="bar"><div id="h-prog"></div></div>
 <div class="foot"><span class="seg" id="h-seg"></span><b class="cd" id="h-segtime"></b><span id="h-total"></span>
 <span class="gear" id="h-gear"></span><button id="h-g-">−</button><button id="h-g+">+</button><button id="h-p">⏸</button></div>`;
@@ -2406,18 +2595,20 @@ function render() {
   $('#r-state').textContent = [state, nextTxt].filter(Boolean).join('  ·  ');
   $('#r-msg').textContent = [seg.text, seg.cad ? `Ziel-Kadenz ${seg.cad} U/min` : ''].filter(Boolean).join(' · ');
   const rt = ride.w.route;
+  const cadT = !gm && !rt ? (seg.cad || settings.ergCad || null) : null;   // Zielkadenz nur im ERG-Modus
   ['#c-skip', '#c-mode'].forEach(k => $(k).hidden = !!rt); $('#c-intdn').parentElement.hidden = !!rt;
   if (rt) {
     const g = routeGrade() * 100;
-    $('#r-target').previousElementSibling.textContent = 'STEIGUNG'; $('#r-target').textContent = (g >= 0 ? '' : '−') + Math.abs(g).toFixed(1) + ' %';
+    $('#r-target').previousElementSibling.textContent = 'STEIGUNG'; setU($('#r-target'), (g >= 0 ? '' : '−') + Math.abs(g).toFixed(1), '%');
     $('#r-target').style.color = gradeColor(g);
-  } else { $('#r-target').previousElementSibling.textContent = 'SOLL'; $('#r-target').style.color = ''; $('#r-target').textContent = target ?? '–'; }
-  $('#r-power').textContent = p ?? '–';
+  } else { $('#r-target').previousElementSibling.textContent = 'SOLL'; $('#r-target').style.color = ''; setU($('#r-target'), target, 'W'); }
+  setU($('#r-power'), p, 'W');
   $('#m-power').className = 'metric ' + (target ? deviationClass(target, p) : '');
-  $('#r-hr').textContent = hr ?? '–';
+  setU($('#r-hr'), hr, 'bpm');
   const hz = hrZone(hr); $('#r-hrz').innerHTML = hz ? `<span style="color:${hz.col}">· ${hz.z} ${hz.name}</span>` : '';
-  $('#r-cad').textContent = cad ?? '–';
-  $('#m-cad').className = 'metric ' + (seg.cad && cad ? (Math.abs(cad - seg.cad) <= 5 ? 'good' : cad < seg.cad ? 'low' : 'high') : '');
+  setU($('#r-cad'), cad, 'rpm');
+  $('#m-cad').className = 'metric ' + (cadT && cad ? (Math.abs(cad - cadT) <= 5 ? 'good' : cad < cadT ? 'low' : 'high') : '');
+  $('#r-cadt').textContent = cadT ? `· ZIEL ${cadT}` : ''; $('#r-cadinfo').hidden = !cadT;
   $('#r-segtime').previousElementSibling.textContent = rt ? 'NOCH' : 'INTERVALL'; $('#r-segtime').textContent = rt ? ((rt.len - ride.dist) / 1000).toFixed(2) + ' km' : segRem == null ? '∞' : fmtTime(segRem);
   $('#m-segtime').classList.toggle('flash', segRem != null && segRem <= 3.5 && !ride.paused);
   $('#r-remain').previousElementSibling.textContent = rt ? 'HÖHE' : 'VERBLEIBEND'; $('#r-remain').textContent = rt ? Math.round(eleAt(rt, ride.dist)) + ' m' : ride.w.open ? '–' : fmtTime(ride.total - ride.elapsed);
@@ -2432,9 +2623,9 @@ function render() {
   // HUD
   if (hud.win && !hud.win.closed) {
     const D = hud.win.document, g = id => D.getElementById(id); if (!g('h-target')) return;
-    g('h-target').textContent = target ?? '–'; g('h-power').textContent = p ?? '–'; g('h-hr').textContent = hr ?? '–'; g('h-hrz').innerHTML = hz ? `<span style="color:${hz.col}">${hz.z}</span>` : ''; g('h-cad').textContent = cad ?? '–';
+    setU(g('h-target'), target, 'W'); setU(g('h-power'), p, 'W'); setU(g('h-hr'), hr, 'bpm'); g('h-hrz').innerHTML = hz ? `<span style="color:${hz.col}">${hz.z}</span>` : ''; setU(g('h-cad'), cad, 'rpm');
     g('h-pw').className = 'm ' + (gm ? '' : deviationClass(target, p));
-    g('h-cd').className = 'm ' + (seg.cad && cad ? (Math.abs(cad - seg.cad) <= 5 ? 'good' : cad < seg.cad ? 'low' : 'high') : '');
+    g('h-cd').className = 'm ' + (cadT && cad ? (Math.abs(cad - cadT) <= 5 ? 'good' : cad < cadT ? 'low' : 'high') : ''); g('h-cadt').textContent = cadT ? `· ${cadT}` : '';
     g('h-seg').textContent = (ride.paused ? '⏸ ' : '') + (seg.text ? seg.text : seg.label || '');
     g('h-segtime').textContent = segRem == null ? fmtTime(ride.elapsed) : fmtTime(segRem);
     g('h-segtime').className = 'cd' + (segRem != null && segRem <= 3.5 && !ride.paused ? ' flash' : '');
@@ -2444,7 +2635,7 @@ function render() {
     g('h-p').textContent = ride.paused ? '▶' : '⏸';
   }
   if (DESKTOP || prevHud.frame) pushHud({
-    active: true, paused: ride.paused, target, power: p, dev: target ? deviationClass(target, p) : '', gearHint: gm && target ? suggestGear(target) + 1 : null, hr, zone: hz ? hz.z : '', cad, cadTarget: seg.cad || null,
+    active: true, paused: ride.paused, target, power: p, dev: target ? deviationClass(target, p) : '', gearHint: gm && target ? suggestGear(target) + 1 : null, hr, zone: hz ? hz.z : '', cad, cadTarget: cadT,
     segLabel: (ride.paused ? 'Pausiert · ' : !ride.started ? 'Bereit – fang an zu treten · ' : '') + (seg.label || (gm ? 'Gang-Modus' : 'Intervall')),
     gm, gear: ride.gear + 1, gears: GEARS.length, intensity: Math.round(ride.intensity * 100),
     segRem, elapsed: ride.elapsed, flash: segRem != null && segRem <= 3.5 && !ride.paused, msg: seg.text || '', next: nextTxt,
@@ -2639,6 +2830,8 @@ function routeCard(w) {
     ${diffBadge(w)}${routeSvg(rt)}<p>${esc(w.desc || '')}${prChip(w) ? `<br><span class="muted">Bestzeit</span>${prChip(w).replace(' · ', ' ')}` : ''}</p>
     <div class="actions"><button class="btn primary small" data-start="${w.id}">Losfahren</button>${w.imported ? `<button class="btn small" data-delroute="${w.id}">Löschen</button>` : ''}<span class="more">Details ansehen →</span></div></div>`;
 }
+// Wert mit Einheit anzeigen (Einheit nur, wenn ein Wert da ist; per CSS ::after aus data-u)
+const setU = (el, v, u) => { el.textContent = v ?? '–'; el.dataset.u = v == null ? '' : u; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function updateFtpLabel() { /* FTP steht in Übersicht und Einstellungen */ }
 
@@ -2879,6 +3072,28 @@ $('#chip-click').onclick = () => { if (click.pods.filter(p => p.connected).lengt
 $('#chip-conn').onclick = e => { e.stopPropagation(); const m = $('#cn-menu'); m.hidden = !m.hidden; $('#chip-conn').setAttribute('aria-expanded', String(!m.hidden)); $('#pf-menu').hidden = true; };
 $('#cn-menu').addEventListener('click', e => { if (e.target.closest('button')) $('#cn-menu').hidden = true; });
 document.addEventListener('click', e => { if (!e.target.closest('.cn-wrap')) $('#cn-menu').hidden = true; });
+// I/O-Log-Ansicht: aktualisiert sich jede Sekunde, solange die Entwickleroptionen offen sind
+const io = { paused: false, timer: null };
+function ioFiltered() {
+  const f = $('#io-filter').value, ev = $('#io-errs').checked;
+  return IOLOG.buf.filter(e => (!f || e.dev === f) && (!ev || e.dir === '•' || e.dir === '!'));
+}
+function renderIoLog() {
+  const box = $('#io-view'); if (!box || io.paused) return;
+  const list = ioFiltered(), raw = $('#io-raw').checked, atEnd = box.scrollTop + box.clientHeight >= box.scrollHeight - 20;
+  box.innerHTML = list.slice(-400).map(e => { const l = esc(ioLine(e, raw)); return e.dir === '!' ? `<span class="e">${l}</span>` : e.dir === '•' ? `<span class="ev">${l}</span>` : l; }).join('\n') || 'Noch keine Einträge – verbinde ein Gerät.';
+  $('#io-count').textContent = `${IOLOG.buf.length.toLocaleString('de-CH')} Einträge${list.length !== IOLOG.buf.length ? ` · ${list.length.toLocaleString('de-CH')} angezeigt` : ''}`;
+  if (atEnd) box.scrollTop = box.scrollHeight;
+}
+$('#st-dev').ontoggle = () => { clearInterval(io.timer); if ($('#st-dev').open) { renderIoLog(); io.timer = setInterval(() => { if (!$('#st-dev').offsetParent) return; renderIoLog(); }, 1000); } };
+['#io-filter', '#io-raw', '#io-errs'].forEach(k => $(k).onchange = renderIoLog);
+$('#io-pause').onclick = () => { io.paused = !io.paused; $('#io-pause').textContent = io.paused ? 'Weiter' : 'Anhalten'; if (!io.paused) renderIoLog(); };
+$('#io-clear').onclick = () => { IOLOG.buf = []; IOLOG.dropped = 0; renderIoLog(); };
+$('#io-save').onclick = () => {
+  const head = `Gladius ${APP_VERSION} – I/O-Log\nErstellt: ${new Date().toLocaleString('de-CH')}\nPlattform: ${navigator.userAgent}\n${IOLOG.dropped ? `(${IOLOG.dropped} ältere Einträge verworfen)\n` : ''}\n`;
+  const blob = new Blob([head + ioFiltered().map(e => ioLine(e, true)).join('\n')], { type: 'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Gladius-IO-Log_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
 $('#dev-demo').onchange = e => { demo.on = e.target.checked; updateConnBtn(); toast(demo.on ? 'Demo-Modus an: simulierter Trainer und Puls.' : 'Demo-Modus aus.'); };
 // ---------- Einstellungsseite ----------
 const DEFAULT_LOOK = { accent: '#ff7a2f', hudColor: '#ff2b2b', hudOk: '#6dff9a' };
@@ -2931,7 +3146,7 @@ function fillSettings() {
   const wh = String(settings.wheel || 2105), known = [...$('#s-wheel').options].some(o => o.value === wh);
   $('#s-wheel').value = known ? wh : 'custom'; v('s-wheelc', settings.wheel || 2105); $('#s-wheelc-wrap').hidden = known;
   v('s-pos', String(settings.cda || 0.32)); v('s-crr', String(settings.crr || 0.004)); v('s-gears', String(settings.gears || 28));
-  $('#s-vshift').checked = settings.virtualShift; $('#s-autopause').checked = settings.autoPause; $('#s-beeps').checked = settings.beeps;
+  $('#s-vshift').checked = settings.virtualShift; $('#s-autopause').checked = settings.autoPause; $('#s-ergcad').value = settings.ergCad || 90; $('#s-ergsoft').value = String(settings.ergSoft ?? 5); $('#s-beeps').checked = settings.beeps;
   v('s-accent', settings.accent || DEFAULT_LOOK.accent); v('s-hudc', settings.hudColor || DEFAULT_LOOK.hudColor); v('s-hudok', settings.hudOk || DEFAULT_LOOK.hudOk);
   v('s-hudscale', settings.hudScale); v('s-hudop', settings.hudOpacity); v('s-gint', settings.globalInt || 100);
   fillInfo(); $('#dev-demo').checked = demo.on;
@@ -2950,7 +3165,7 @@ function settingsPreview() {
     : 'Den Schwellenpuls ermittelst du mit dem Puls-Zonentest, die FTP mit dem Ramp-Test. Trägst du dein Geburtsjahr ein, zeigt Gladius einen Richtwert für den Maximalpuls.';
   document.querySelectorAll('.st-presets').forEach(box => { if (!box.childElementCount) box.innerHTML = PRESETS[box.dataset.for].map(c => `<button type="button" style="background:${c}" data-c="${c}" title="${c}" aria-label="Farbe ${c}"></button>`).join(''); });
 }
-const APP_VERSION = (DESKTOP && DESKTOP.version) || '0.6.1';
+const APP_VERSION = (DESKTOP && DESKTOP.version) || '0.6.3';
 function fillInfo() {
   $('#inf-ver').textContent = APP_VERSION;
   $('#inf-plat').textContent = DESKTOP ? `· Desktop-App${DESKTOP.electron ? ' (Electron ' + DESKTOP.electron + ')' : ''}` : EMBEDDED ? '· Vorschau' : '· Browser';
@@ -3013,7 +3228,7 @@ function saveSettings(navigate = true) {
   settings.bikeName = $('#s-bikename').value.trim(); settings.bikeWeight = num('s-bikeweight', 3, 30, 9);
   settings.wheel = $('#s-wheel').value === 'custom' ? num('s-wheelc', 1500, 2500, 2105) : +$('#s-wheel').value;
   settings.cda = +$('#s-pos').value; settings.crr = +$('#s-crr').value; settings.gears = +$('#s-gears').value;
-  settings.virtualShift = $('#s-vshift').checked; settings.autoPause = $('#s-autopause').checked; settings.beeps = $('#s-beeps').checked;
+  settings.virtualShift = $('#s-vshift').checked; settings.autoPause = $('#s-autopause').checked; settings.ergCad = clamp(Math.round(+$('#s-ergcad').value || 90), 60, 120); settings.ergSoft = +$('#s-ergsoft').value || 0; settings.beeps = $('#s-beeps').checked;
   settings.accent = $('#s-accent').value; settings.hudColor = $('#s-hudc').value; settings.hudOk = $('#s-hudok').value;
   settings.hudScale = +$('#s-hudscale').value; settings.hudOpacity = +$('#s-hudop').value;
   settings.globalInt = +$('#s-gint').value || 100;
@@ -3190,6 +3405,62 @@ $('#c-geardn').onclick = () => shiftGear(-1); $('#c-gearup').onclick = () => shi
 $('#c-mode').onclick = toggleMode;
 $('#c-stop').onclick = () => askConfirm('Fahrt beenden und speichern?', 'Beenden').then(ok => { if (ok) finishRide(); });
 $('#s-fit').onclick = () => lastResult && downloadFit(lastResult);
+// Trainingsbeschreibung im laufenden Training (Training läuft im Hintergrund weiter)
+function openWorkoutInfo() {
+  if (!ride.active) return;
+  const w = ride.w, i = Math.min(segIndexAt(ride.elapsed), w.segs.length - 1), sg = w.segs[i];
+  const intNote = !w.test && Math.round(ride.intensity * 100) !== 100 ? `<div class="muted" style="font-size:13px;margin-top:6px">Die Watt im Ablauf sind Grundwerte. Heute fährst du mit ${Math.round(ride.intensity * 100)} % (Tagesform und gelernte Anpassung).</div>` : '';
+  $('#wi-body').innerHTML = `<div style="font-size:12px;letter-spacing:.14em;color:var(--accent2);font-weight:700">${(CATS[w.cat] || 'Training').toUpperCase()}</div>
+    <h2 style="margin:4px 0 6px">${esc(w.name)}</h2><div class="muted" style="line-height:1.5">${esc(w.desc || '')}</div>
+    ${w.open ? '' : `<div class="wi-now"><b>Jetzt:</b> Abschnitt ${i + 1} von ${w.segs.length} · <span style="display:inline-flex;gap:10px">${segTxt(sg)}</span>${sg.text ? `<div class="muted" style="margin-top:4px">${esc(sg.text)}</div>` : ''}</div>`}
+    ${w.open ? '' : `<h3 style="font-size:12px;letter-spacing:.14em;color:var(--muted);margin:14px 0 6px">ABLAUF</h3><ul class="steps">${stepsHtml(compressSegs(w.segs))}</ul>${intNote}`}
+    ${w.sci ? `<h3 style="font-size:12px;letter-spacing:.14em;color:var(--muted);margin:16px 0 6px">WARUM DIESES TRAINING?</h3><div class="dt-sci">${esc(w.sci)}</div>` : ''}`;
+  $('#dlg-winfo').showModal();
+}
+$('#r-info').onclick = openWorkoutInfo;
+// Kadenz-Empfehlungen (Training läuft weiter)
+$('#r-cadinfo').onclick = () => {
+  $('#ci-body').innerHTML = `<h2 style="margin:0 0 8px">Welche Kadenz ist sinnvoll?</h2>
+    <p style="line-height:1.55;margin:0 0 10px"><b>Im ERG-Modus ist eine gleichmässige Kadenz wichtiger als die genaue Zahl.</b> Der Trainer hält die Watt fix. Trittst du langsamer, muss er den Widerstand erhöhen, trittst du schneller, senkt er ihn. Schwankt die Kadenz, regelt der Trainer ständig nach.</p>
+    <table class="ci-tab">
+      <tr><td>Erholung, Grundlage</td><td>85–95 rpm</td><td class="muted">locker und rund treten</td></tr>
+      <tr><td>Sweet Spot, Schwelle</td><td>85–95 rpm</td><td class="muted">ruhiger Oberkörper, gleichmässiger Druck</td></tr>
+      <tr><td>VO2max-Intervalle</td><td>90–105 rpm</td><td class="muted">weniger Kraft pro Tritt, die Beine ermüden langsamer</td></tr>
+      <tr><td>Sprints, All-out</td><td>100–120 rpm</td><td class="muted">meist im Gang-Modus</td></tr>
+      <tr><td>Kraftausdauer</td><td>50–70 rpm</td><td class="muted">nur, wenn das Workout es vorgibt</td></tr>
+    </table>
+    <p class="muted" style="line-height:1.55;font-size:13.5px;margin:10px 0 0">Was man weiss: Trainierte Radfahrer wählen frei meist 80–100 rpm. Bei mittlerer Leistung arbeitet der Stoffwechsel bei eher tiefer Kadenz am sparsamsten, mit steigender Leistung verschiebt sich die günstigste Kadenz nach oben (Übersicht: Ansley & Cangley 2009). Eine allgemein „beste“ Kadenz gibt es nicht – gut ist meist die, die sich bei der geforderten Leistung am leichtesten anfühlt.</p>
+    <p class="muted" style="line-height:1.55;font-size:13.5px;margin:8px 0 0"><b style="color:var(--text)">Achtung unter ~70 rpm:</b> Im ERG wird der Widerstand dann sehr hoch und die Kadenz fällt weiter („Todesspirale“). Wenn die Beine nachlassen, lieber Kadenz halten und die Intensität um 5 % senken.</p>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Deine Zielkadenz: <b style="color:var(--text)">${settings.ergCad || 90} rpm</b> (grün = ±5 rpm) · ändern unter ⚙ → Fahren. Gibt das Workout eine Kadenz vor, gilt diese.</p>`;
+  $('#dlg-cadinfo').showModal();
+};
+$('#ci-close').onclick = () => $('#dlg-cadinfo').close();
+$('#s-softinfo').onclick = e => {
+  e.preventDefault();
+  $('#ci-body').innerHTML = `<h2 style="margin:0 0 8px">Weicher Einstieg im ERG</h2>
+    <p style="line-height:1.55;margin:0 0 10px">Beginnt ein härteres Intervall, springt das Soll normalerweise schlagartig nach oben, z. B. von 110 auf 240 W. Der Trainer erhöht dann sofort den Widerstand, und die Kadenz bricht im ersten Moment ein.</p>
+    <p style="line-height:1.55;margin:0 0 10px">Mit dem weichen Einstieg steigt die Leistung bei Sprüngen ab 15 W gleichmässig über die gewählte Zeit an. Du kannst die Kadenz halten, statt vom Widerstand „erschlagen“ zu werden. Das schützt auch vor der ERG-Todesspirale: Die Kadenz fällt, der Widerstand steigt weiter, und am Ende steht man fast still.</p>
+    <p class="muted" style="line-height:1.55;font-size:13.5px;margin:0">Gilt nur im ERG-Modus und nur nach oben, tiefere Werte übernimmt der Trainer sofort. Tests laufen ohne weichen Einstieg. Bei sehr kurzen Intervallen (z. B. 30/15) verkürzt ein langer Einstieg die harte Phase spürbar – dort sind 3 s die bessere Wahl. Die ersten 5 s eines Intervalls zählen ohnehin nicht zum Workout-Score.</p>`;
+  $('#dlg-cadinfo').showModal();
+};
+$('#wi-close').onclick = () => $('#dlg-winfo').close();
+// Strava und Garmin übernehmen keine Beschreibung aus FIT-Dateien – darum als Text zum Einfügen
+function rideDescription(r) {
+  const m = summarize(r), sc = scoreRide(r), L = [];
+  L.push(`${fmtTime(m.dur)} · Ø ${m.avgP} W · NP ${m.np} W · IF ${m.IF.toFixed(2)} · TSS ${m.tss}`);
+  const hc = [m.avgHr != null ? `Ø Puls ${m.avgHr} bpm` : '', m.maxHr != null ? `max ${m.maxHr} bpm` : '', m.avgCad != null ? `Ø Kadenz ${m.avgCad} rpm` : ''].filter(Boolean);
+  if (hc.length) L.push(hc.join(' · '));
+  if (m.dec && m.dec.pct != null) L.push(`Aerobe Entkopplung (Pa:Hr): ${m.dec.pct.toFixed(1)} %`);
+  if (sc) L.push(`Workout-Score ${sc.total}/100 (${sc.grade})`);
+  L.push('', 'Indoor-Training mit Gladius');
+  return { title: fitTitle(r), text: L.join('\n') };
+}
+$('#s-desc').onclick = async () => {
+  if (!lastResult) return;
+  const d = rideDescription(lastResult), all = d.title + '\n\n' + d.text;
+  try { await navigator.clipboard.writeText(all); toast('Titel und Beschreibung kopiert – in Strava oder Garmin Connect einfügen.'); }
+  catch (e) { askText('Kopieren nicht erlaubt – Text markieren und mit Ctrl+C kopieren:', all.replace(/\n+/g, ' · ')); }
+};
 $('#s-back').onclick = leaveSummary;
 window.addEventListener('resize', () => { if (ride.active) sizeCanvas($('#chart')); else if ($('#view-library').classList.contains('active')) renderDash(); });
 window.addEventListener('beforeunload', e => { if (ride.active && ride.samples.length) { persistActive(); e.preventDefault(); e.returnValue = ''; } });

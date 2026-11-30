@@ -41,6 +41,8 @@ Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows gesch�
 ## Gut zu wissen
 - Alle Verbindungen (Trainer, Puls, Click) laufen über den Knopf **Geräte verbinden** oben rechts. Der Demo-Modus zum Ausprobieren ohne Hardware liegt unter ⚙ → Entwickleroptionen.
 - ⚙ → **Infos**: Version, Update-Suche, Quellen, Datenschutz und rechtliche Hinweise.
+- ⚙ → Entwickleroptionen → **I/O-Log**: zeichnet alle Bluetooth-Nachrichten und Verbindungsereignisse auf (Trainer, Puls, Click). Bei Problemen vor dem Schliessen der App „Als .txt speichern“.
+- ⚙ → Fahren: **Zielkadenz im ERG-Modus** und **weicher Einstieg** (Leistungssprünge über 3–8 s einblenden).
 - Bluetooth: Beim Verbinden zeigt Gladius eine eigene Geräteliste. Trainer antreten bzw. Pulsgurt anlegen, damit sie auftauchen.
   MyWhoosh/Zwift vorher schliessen – der Trainer verbindet sich nur mit einer App.
 - Während einer Fahrt geht der Bildschirm nicht in den Ruhezustand.
