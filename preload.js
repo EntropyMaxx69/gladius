@@ -13,6 +13,8 @@ contextBridge.exposeInMainWorld('gladiusDesktop', {
   rideActive: on => ipcRenderer.send('ride-active', on),
   onShortcutFailed: cb => ipcRenderer.on('shortcut-failed', (e, list) => cb(list)),
   mediaKey: k => ipcRenderer.send('media-key', k),
+  recWrite: (name, data, append) => ipcRenderer.send('rec-write', name, data, append),
+  recOpen: () => ipcRenderer.send('rec-open'),
   platform: process.platform,
   version: ipcRenderer.sendSync('app-version'),
   electron: process.versions.electron,

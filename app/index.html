@@ -502,6 +502,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         </section>
         <details class="dt-box st-sec st-dev" id="st-dev"><summary>ENTWICKLEROPTIONEN</summary>
           <div class="io-box">
+            <div id="rec-box" hidden style="margin-bottom:14px"><label class="st-check"><input type="checkbox" id="dev-rec"><span><b>Fahrten automatisch aufzeichnen</b><br><small>Schreibt I/O-Log, Fahrtstand und FIT-Datei laufend nach „Dokumente\Gladius\Aufzeichnungen“. Die 30 neusten Logs bleiben erhalten. Die Daten bleiben auf diesem Computer.</small></span></label>
+              <button class="btn small" type="button" id="rec-open" style="margin-top:8px">Ordner öffnen</button></div>
             <div class="io-head"><b>I/O-Log</b><span class="muted" id="io-count"></span></div>
             <div class="io-tools">
               <select id="io-filter"><option value="">Alle Geräte</option><option>Trainer</option><option>Puls</option><option>Click</option><option>App</option></select>
@@ -730,10 +732,12 @@ const power3s = () => { const t = clock.now(); const h = live.hist.filter(x => x
    Ringpuffer aller Bluetooth-Ein- und Ausgaben (Trainer, Puls, Click) und Verbindungsereignisse.
    ← = vom Gerät, → = an das Gerät, • = Ereignis, ! = Fehler. Ansicht und Export unter ⚙ → Entwickleroptionen. */
 const IOLOG = { buf: [], max: 20000, dropped: 0 };
+const REC = { pend: [], log: null };   // automatische Aufzeichnung (nur Desktop-App), siehe recFlush()
 const hexOf = u8 => Array.from(u8, b => b.toString(16).padStart(2, '0')).join(' ');
 const u8of = dv => new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
 function iolog(dev, dir, msg, bytes) {
-  IOLOG.buf.push({ t: Date.now(), dev, dir, msg, hex: bytes ? hexOf(bytes) : '' });
+  const e = { t: Date.now(), dev, dir, msg, hex: bytes ? hexOf(bytes) : '' };
+  IOLOG.buf.push(e); if (window.gladiusDesktop?.recWrite) REC.pend.push(e);
   if (IOLOG.buf.length > IOLOG.max) { const n = IOLOG.buf.length - IOLOG.max; IOLOG.buf.splice(0, n); IOLOG.dropped += n; }
 }
 const ioTime = t => { const d = new Date(t); return d.toLocaleTimeString('de-CH', { hour12: false }) + '.' + String(d.getMilliseconds()).padStart(3, '0'); };
@@ -772,6 +776,24 @@ function parseCyclingPower(dv) {
   return r;
 }
 
+/* Kadenz für den Gang-Modus: Der D500 meldet die Trittfrequenz verzögert und mit Aussetzern, die Geschwindigkeit aber sauber.
+   Mit fester Übersetzung gilt km/h = k × rpm. k wird bei gleichmässigem Treten bestimmt und angepasst (z. B. anderes Kettenblatt).
+   Beim Ausrollen sinkt der Wert mit dem Schwungrad. Das passt: Der Freilauf greift erst wieder, wenn die Kurbel diese Drehzahl erreicht. */
+const fly = { k: store.get('cadRatio', null), v: 0, t: 0, win: [], buf: [], miss: [] };
+const median = a => [...a].sort((x, y) => x - y)[a.length >> 1];
+function flySetK(k) { fly.k = k; fly.buf = []; fly.miss = []; store.set('cadRatio', k); iolog('App', '•', `Kadenz-Kalibrierung: ${k.toFixed(4)} km/h pro rpm`); }
+function flyUpdate(v, cad) {
+  const t = clock.now(); fly.v = v; fly.t = t;
+  fly.win.push([t, v, cad]); while (fly.win.length && t - fly.win[0][0] > 3000) fly.win.shift();
+  const vs = fly.win.map(x => x[1]), cs = fly.win.map(x => x[2]);
+  if (t - fly.win[0][0] < 2400 || Math.min(...cs) < 40 || Math.max(...cs) - Math.min(...cs) > 3 || Math.max(...vs) > Math.min(...vs) * 1.04) return;   // nur gleichmässiges Treten
+  const r = vs.reduce((a, b) => a + b) / cs.reduce((a, b) => a + b);
+  if (!fly.k) { fly.buf.push(r); if (fly.buf.length > 8) fly.buf.shift(); if (fly.buf.length === 8 && Math.max(...fly.buf) < Math.min(...fly.buf) * 1.05) flySetK(median(fly.buf)); return; }
+  if (Math.abs(r / fly.k - 1) > 0.06) { fly.miss.push(r); if (fly.miss.length >= 12) flySetK(median(fly.miss)); }
+  else { fly.miss = []; fly.k += 0.02 * (r - fly.k); }
+}
+const gearCad = () => !demo.on && trainer.mode === 'ftms' && fly.k && fresh(fly.t) ? fly.v / fly.k : curCad();
+
 function cpWrite(bytes) {
   if (!trainer.cp) return Promise.resolve();
   trainer.queue = trainer.queue.then(() => {
@@ -806,6 +828,7 @@ async function setupTrainer() {
       iolog('Trainer', '←', `Daten${r.power != null ? ` ${r.power} W` : ''}${r.cadence != null ? ` · ${r.cadence} rpm` : ''}${r.speed != null ? ` · ${r.speed.toFixed(1)} km/h` : ''}`, u8of(e.target.value));
       if (r.power != null) setPower(r.power);
       if (r.cadence != null) setCadence(r.cadence);
+      if (r.cadence != null && r.speed != null) flyUpdate(r.speed, r.cadence);
       tick();
     });
     await ibd.startNotifications();
@@ -903,10 +926,14 @@ function onClickAsync(p, dv) {
   if (b[0] === 0x23) { const v = pbField(b, 1, 1); map = v === null ? null : (v ?? 0); }
   else if (b[0] === 0x37) { const plus = pbField(b, 1, 1) ?? 0, minus = pbField(b, 1, 2) ?? 0; map = 0xffffffff & ~(plus === 0 ? 0x1000 : 0) & ~(minus === 0 ? 0x0100 : 0); }   // Click v1 → gleiche Bits wie v2
   if (map === null) return;
-  map = map >>> 0;
-  const changed = (p.map ^ map) & 0xffff;
-  for (let i = 0; i < 16; i++) { const bit = 1 << i; if (changed & bit) (map & bit ? onClickRelease : onClickPress)(bit); }
-  p.map = map;
+  clickSetMap(p, map);
+}
+// Die rechten Tasten (+, A, B, Y, Z) melden beim Click v2 beide Pods. Deshalb zählt der gemeinsame Zustand:
+// Taste gedrückt = mindestens ein Pod meldet sie, losgelassen = kein Pod meldet sie mehr.
+const clickAllMap = () => click.pods.reduce((m, q) => m & q.map, 0xffffffff) >>> 0;
+function clickSetMap(p, map) {
+  const before = clickAllMap(); p.map = map >>> 0; const now = clickAllMap(), changed = (before ^ now) & 0xffff;
+  for (let i = 0; i < 16; i++) { const bit = 1 << i; if (changed & bit) (now & bit ? onClickRelease : onClickPress)(bit); }
 }
 function clickWrite(p, bytes) {
   p.q = (p.q || Promise.resolve()).then(() => { if (!p.rx) return; const d = new Uint8Array(bytes); iolog('Click', '→', `${p.name}: ${d[0] === 0x52 ? 'RideOn (Handshake/Keepalive)' : 'Befehl'}`, d); return p.rx.properties.writeWithoutResponse ? p.rx.writeValueWithoutResponse(d) : p.rx.writeValueWithResponse(d); }).catch(() => { });
@@ -949,7 +976,7 @@ async function connectClick() {
     p = { device, name: `${device.name || 'Click'} ${click.pods.length + 1}`, map: 0xffffffff, connected: false };
     click.pods.push(p);
     device.addEventListener('gattserverdisconnected', async () => {
-      p.connected = false; p.rx = null; clearInterval(p.timer); p.retrying = true; updateClickChip(); iolog('Click', '!', `${p.name}: Verbindung getrennt`);
+      p.connected = false; p.rx = null; clickSetMap(p, 0xffffffff); clearInterval(p.timer); p.retrying = true; updateClickChip(); iolog('Click', '!', `${p.name}: Verbindung getrennt`);
       for (let i = 0; i < 5; i++) { await new Promise(r => setTimeout(r, 1500 * (i + 1))); try { await setupClickPod(p); p.retrying = false; return; } catch (e) { } }
       p.retrying = false; updateClickChip(); toast(`${p.name} getrennt – Taste drücken und neu verbinden.`);
     });
@@ -2029,7 +2056,7 @@ function sendControl() {
   if (!ride.active) return;
   let w;
   if (ride.paused) w = 0;
-  else if (gearModeActive()) w = gearPower(curCad());
+  else if (gearModeActive()) w = gearPower(gearCad());
   else w = ergTargetAt(ride.elapsed + 1.5);       // kleiner Vorlauf, damit der Trainer pünktlich umstellt
   w = Math.round(w);
   const now = clock.now();
@@ -2102,9 +2129,14 @@ function persistActive() { store.set('activeRide', { name: ride.w.name, ftp: set
 
 function togglePause() { if (!ride.active) return; ride.paused = !ride.paused; trainer.lastSent = null; render(); }
 function skipSeg() { if (!ride.active || ride.w.open) return; const i = segIndexAt(ride.elapsed); const sg = ride.w.segs[i]; if (sg.w || sg.mode === 'gear' || Math.max(sg.from, sg.to) >= 88) ride.workSkips++; ride.elapsed = ride.segStarts[i] + ride.w.segs[i].dur + 0.01; tick(); }
-function shiftGear(d) { if (!ride.active) return; ride.gear = clamp(ride.gear + d, 0, GEARS.length - 1); trainer.lastSent = null; sendControl(); render(); }
+function shiftGear(d) { if (!gearModeActive()) return;   /* im ERG ohne Wirkung */ ride.gear = clamp(ride.gear + d, 0, GEARS.length - 1); trainer.lastSent = null; sendControl(); render(); }
 function changeIntensity(d) { if (!ride.active) return; ride.intensity = clamp(Math.round((ride.intensity + d) * 100) / 100, 0.5, 1.5); trainer.lastSent = null; sendControl(); render(); }
-function toggleMode() { if (!ride.active) return; ride.forceGear = !ride.forceGear; trainer.lastSent = null; sendControl(); render(); }
+// Wechsel ERG → Gang: Gang so wählen, dass die Leistung bei der aktuellen Kadenz möglichst gleich bleibt
+function matchGear() {
+  const p = power3s(), c = gearCad(), g = suggestGear(p > 30 ? p : ride.w.route ? null : ergTargetAt(ride.elapsed), c >= 40 ? c : settings.ergCad || 90);
+  if (g != null) { ride.gear = g; iolog('App', '•', `Gang ${g + 1} passend zu ${p > 30 ? p : 'Soll'} W bei ${Math.round(c >= 40 ? c : settings.ergCad || 90)} rpm gewählt`); }
+}
+function toggleMode() { if (!ride.active) return; const was = gearModeActive(); ride.forceGear = !ride.forceGear; const is = gearModeActive(); if (!was && is) matchGear(); if (was !== is) iolog('App', '•', is ? 'Modus: Gang' : 'Modus: ERG'); trainer.lastSent = null; sendControl(); render(); }
 
 function finishRide() {
   if (!ride.active) return;
@@ -2138,6 +2170,7 @@ function finishRide() {
   store.set('lastRide', result);
   if (sum.maxHr && (!settings.hrMax || sum.maxHr > settings.hrMax)) { settings.hrMax = sum.maxHr; store.set('settings', settings); }
   showSummary(result);
+  if (recOn()) { try { DESKTOP.recWrite(`Gladius_${recStamp(new Date(result.samples[0].t * 1000))}.fit`, encodeFit(result), false); recFlush(); } catch (e) { iolog('App', '!', 'Aufzeichnung: ' + e.message); } }
 }
 
 /* ---------------- Auswertung ---------------- */
@@ -3089,10 +3122,29 @@ $('#st-dev').ontoggle = () => { clearInterval(io.timer); if ($('#st-dev').open) 
 ['#io-filter', '#io-raw', '#io-errs'].forEach(k => $(k).onchange = renderIoLog);
 $('#io-pause').onclick = () => { io.paused = !io.paused; $('#io-pause').textContent = io.paused ? 'Weiter' : 'Anhalten'; if (!io.paused) renderIoLog(); };
 $('#io-clear').onclick = () => { IOLOG.buf = []; IOLOG.dropped = 0; renderIoLog(); };
+/* Automatische Aufzeichnung: Die Desktop-App schreibt alle 2 s neue I/O-Log-Zeilen und den aktuellen Fahrtstand (live.json) nach
+   Dokumente\Gladius\Aufzeichnungen, nach jeder Fahrt zusätzlich die FIT-Datei. So lässt sich eine Fahrt mitlesen, ohne etwas zu exportieren. */
+const recStamp = d => { const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`; };
+const recOn = () => !!(DESKTOP && DESKTOP.recWrite) && settings.autoRec !== false;
+function recFlush() {
+  if (!recOn()) { REC.pend = []; return; }
+  if (REC.pend.length) {
+    let txt = '';
+    if (!REC.log) { REC.log = `Gladius_${recStamp(new Date())}_log.txt`; txt = `Gladius ${APP_VERSION} – I/O-Log (automatisch)\nErstellt: ${new Date().toLocaleString('de-CH')}\n\n`; }
+    txt += REC.pend.map(e => ioLine(e, true)).join('\n') + '\n'; REC.pend = [];
+    DESKTOP.recWrite(REC.log, txt, true);
+  }
+  const r = ride.active, s = r ? currentSeg() : null, i1 = v => v == null ? null : Math.round(v);
+  if (r || REC.wasRide) DESKTOP.recWrite('live.json', JSON.stringify({ zeit: new Date().toLocaleString('de-CH'), version: APP_VERSION, log: REC.log, fahrt: r, ...(r ? { training: ride.w.name, abschnitt: s?.label || null, vergangen_s: i1(ride.elapsed), gesamt_s: ride.w.open ? null : ride.total, pause: ride.paused,
+    modus: gearModeActive() ? 'Gang' : 'ERG', gang: gearModeActive() ? ride.gear + 1 : null, intensitaet: ride.intensity, ftp: settings.ftp, soll_w: displayTarget(), gesendet_w: trainer.lastSent, leistung_w: power3s(), kadenz_gemeldet: i1(curCad()), kadenz_berechnet: fly.k ? i1(gearCad()) : null, puls: i1(curHr()) } : {}) }, null, 1), false);
+  REC.wasRide = r;
+}
+if (DESKTOP && DESKTOP.recWrite) { setInterval(recFlush, 2000); addEventListener('pagehide', recFlush); $('#rec-box').hidden = false; $('#dev-rec').checked = settings.autoRec !== false;
+  $('#dev-rec').onchange = e => { settings.autoRec = e.target.checked; store.set('settings', settings); }; $('#rec-open').onclick = () => DESKTOP.recOpen(); }
 $('#io-save').onclick = () => {
   const head = `Gladius ${APP_VERSION} – I/O-Log\nErstellt: ${new Date().toLocaleString('de-CH')}\nPlattform: ${navigator.userAgent}\n${IOLOG.dropped ? `(${IOLOG.dropped} ältere Einträge verworfen)\n` : ''}\n`;
   const blob = new Blob([head + ioFiltered().map(e => ioLine(e, true)).join('\n')], { type: 'text/plain' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Gladius-IO-Log_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Gladius-IO-Log_${recStamp(new Date())}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 };
 $('#dev-demo').onchange = e => { demo.on = e.target.checked; updateConnBtn(); toast(demo.on ? 'Demo-Modus an: simulierter Trainer und Puls.' : 'Demo-Modus aus.'); };
 // ---------- Einstellungsseite ----------
@@ -3165,7 +3217,7 @@ function settingsPreview() {
     : 'Den Schwellenpuls ermittelst du mit dem Puls-Zonentest, die FTP mit dem Ramp-Test. Trägst du dein Geburtsjahr ein, zeigt Gladius einen Richtwert für den Maximalpuls.';
   document.querySelectorAll('.st-presets').forEach(box => { if (!box.childElementCount) box.innerHTML = PRESETS[box.dataset.for].map(c => `<button type="button" style="background:${c}" data-c="${c}" title="${c}" aria-label="Farbe ${c}"></button>`).join(''); });
 }
-const APP_VERSION = (DESKTOP && DESKTOP.version) || '0.6.3';
+const APP_VERSION = (DESKTOP && DESKTOP.version) || '0.6.4';
 function fillInfo() {
   $('#inf-ver').textContent = APP_VERSION;
   $('#inf-plat').textContent = DESKTOP ? `· Desktop-App${DESKTOP.electron ? ' (Electron ' + DESKTOP.electron + ')' : ''}` : EMBEDDED ? '· Vorschau' : '· Browser';

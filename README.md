@@ -43,6 +43,8 @@ Windows zeigt beim ersten Start evtl. „Der Computer wurde durch Windows gesch�
 - ⚙ → **Infos**: Version, Update-Suche, Quellen, Datenschutz und rechtliche Hinweise.
 - ⚙ → Entwickleroptionen → **I/O-Log**: zeichnet alle Bluetooth-Nachrichten und Verbindungsereignisse auf (Trainer, Puls, Click). Bei Problemen vor dem Schliessen der App „Als .txt speichern“.
 - ⚙ → Fahren: **Zielkadenz im ERG-Modus** und **weicher Einstieg** (Leistungssprünge über 3–8 s einblenden).
+- **Automatische Aufzeichnung**: I/O-Log, aktueller Fahrtstand (`live.json`) und FIT-Datei landen laufend in `Dokumente\Gladius\Aufzeichnungen` (abschaltbar unter ⚙ → Entwickleroptionen).
+- **Gang-Modus**: Die Kadenz für den Widerstand wird aus der Schwungradgeschwindigkeit berechnet und kalibriert sich bei gleichmässigem Treten selbst. Beim Wechsel aus dem ERG wählt Gladius den Gang passend zur aktuellen Leistung. Im ERG haben + und − keine Wirkung.
 - Bluetooth: Beim Verbinden zeigt Gladius eine eigene Geräteliste. Trainer antreten bzw. Pulsgurt anlegen, damit sie auftauchen.
   MyWhoosh/Zwift vorher schliessen – der Trainer verbindet sich nur mit einer App.
 - Während einer Fahrt geht der Bildschirm nicht in den Ruhezustand.

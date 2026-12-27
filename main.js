@@ -94,6 +94,23 @@ ipcMain.on('media-key', (e, k) => {
 app.on('will-quit', () => { try { mediaPs && mediaPs.kill(); } catch (e) { } });
 if (process.platform === 'win32') app.whenReady().then(() => setTimeout(mediaShell, 3000));   // vorwärmen
 
+// ---------- Automatische Aufzeichnung: Dokumente\Gladius\Aufzeichnungen ----------
+const { shell } = require('electron');
+const fs = require('fs');
+const REC_KEEP = 30;                                     // so viele Logs bleiben erhalten
+const REC_LOG = /^Gladius_[\d_-]+_log\.txt$/, REC_NAME = /^(live\.json|Gladius_[\d_-]+(_log\.txt|\.fit))$/;
+const recDir = () => { const d = path.join(app.getPath('documents'), 'Gladius', 'Aufzeichnungen'); fs.mkdirSync(d, { recursive: true }); return d; };
+let recPruned = false;
+ipcMain.on('rec-write', (e, name, data, append) => {
+  if (!win || e.sender !== win.webContents || !REC_NAME.test(name)) return;
+  try {
+    const dir = recDir(), f = path.join(dir, name), buf = typeof data === 'string' ? data : Buffer.from(data);
+    append ? fs.appendFileSync(f, buf) : fs.writeFileSync(f, buf);
+    if (!recPruned) { recPruned = true; fs.readdirSync(dir).filter(n => REC_LOG.test(n)).sort().slice(0, -REC_KEEP).forEach(n => fs.unlinkSync(path.join(dir, n))); }
+  } catch (err) { console.warn('Aufzeichnung:', err.message); }
+});
+ipcMain.on('rec-open', () => { try { shell.openPath(recDir()); } catch (err) { console.warn('Aufzeichnung:', err.message); } });
+
 ipcMain.on('app-version', e => { e.returnValue = app.getVersion(); });
 ipcMain.on('overlay-toggle', () => setOverlay(!overlayOn));
 ipcMain.on('overlay-set', (e, on) => setOverlay(!!on));
